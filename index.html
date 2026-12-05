@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sổ tay Kinh tế Chính sách</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Same notebook as Sổ tay ShiftGrab: one column, sections = pages; ink = idea, red = trap / dễ nhầm, blue = ví dụ thực tiễn & công thức */
+:root{
+  --paper:#F3F6FA; --sheet:#FFFFFF; --ink:#18202C; --muted:#5A6576; --line:#DAE1EA;
+  --blue:#2350C4; --red:#BF3328; --green:#1C7A4A; --chip:#E8EEF6; --hl:#FFF4C2;
+  --f-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0E1218; --sheet:#161B23; --ink:#E5E9F0; --muted:#9AA4B4; --line:#29313D;
+  --blue:#86A6FF; --red:#FF8073; --green:#62CC92; --chip:#202733; --hl:#3A3415; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0E1218; --sheet:#161B23; --ink:#E5E9F0; --muted:#9AA4B4; --line:#29313D;
+  --blue:#86A6FF; --red:#FF8073; --green:#62CC92; --chip:#202733; --hl:#3A3415; color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:max(64px,env(safe-area-inset-bottom,0px));overflow-x:clip}
+.wrap{max-width:960px;margin:0 auto}
+h1,h2,h3{line-height:1.25;text-wrap:balance;margin:0}
+h1{font-size:2rem;font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.4rem;font-weight:700}
+h3{font-size:1.05rem;font-weight:600}
+p{margin:0}
+code{font-family:var(--f-mono);font-size:.86em;color:var(--blue);background:var(--chip);padding:.05em .35em;border-radius:4px;overflow-wrap:anywhere}
+.muted{color:var(--muted)}
+.eyebrow{font-size:.72rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+html{scroll-padding-top:16px}
+
+header.top{padding-block:40px 24px;display:grid;gap:10px}
+.lede{max-width:65ch;color:var(--muted)}
+.progress{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}
+.bar{flex:1 1 220px;height:8px;background:var(--chip);border-radius:99px;overflow:hidden;max-width:360px}
+.bar>i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+.progress span{font-variant-numeric:tabular-nums;font-size:.9rem}
+
+nav.jump{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+nav.jump a{color:var(--ink);text-decoration:none;border:1px solid var(--line);padding:6px 12px;border-radius:99px;font-size:.88rem;background:var(--sheet)}
+nav.jump a:hover,nav.jump a:focus-visible{border-color:var(--blue);color:var(--blue);outline:none}
+
+section.page{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:28px max(18px,3vw);margin-bottom:24px;display:grid;gap:18px}
+section.page>header{display:grid;gap:6px}
+
+.pens{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.pen{border-left:4px solid var(--c);padding:6px 0 6px 12px}
+.pen b{color:var(--c)}
+.steps{margin:0;padding-left:1.2em;display:grid;gap:6px}
+
+.lessons{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.lessons li{display:grid;grid-template-columns:84px 1fr auto;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px dashed var(--line)}
+.lessons li:last-child{border-bottom:0}
+.lessons .no{font-family:var(--f-mono);font-size:.85rem;color:var(--muted)}
+.lessons .tag{font-size:.75rem;padding:2px 8px;border-radius:99px;background:var(--chip);color:var(--muted);white-space:nowrap}
+.lessons .tag.now{background:var(--hl);color:var(--ink);font-weight:600}
+.lessons small{display:block;color:var(--muted)}
+
+.cornell{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.cornell .row{display:grid;grid-template-columns:minmax(150px,32%) 1fr;border-bottom:1px solid var(--line)}
+.cornell .row:last-child{border-bottom:0}
+.cornell .cue{padding:10px 12px;border-right:2px solid var(--red);font-weight:600;color:var(--red);font-size:.92rem}
+.cornell .ans{padding:10px 14px;min-width:0}
+.cornell .head .cue,.cornell .head .ans{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--chip)}
+.summary-box{border:2px dashed var(--line);border-radius:8px;padding:14px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.card{border:1px solid var(--line);border-radius:8px;padding:12px;display:grid;gap:6px;min-width:0}
+.card .q{font-weight:600}
+.card .a{color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.box{border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;gap:8px;min-width:0}
+.sched{display:flex;flex-wrap:wrap;gap:8px}
+.sched span{border:1px solid var(--line);border-radius:6px;padding:4px 10px;font-variant-numeric:tabular-nums;font-size:.9rem}
+ol.quiz{margin:0;padding-left:1.2em;display:grid;gap:8px}
+pre.code{font-family:var(--f-mono);font-size:.8rem;background:var(--chip);padding:12px;border-radius:8px;overflow-x:auto;margin:0;color:var(--ink);line-height:1.45}
+.def{border-left:4px solid var(--ink);background:var(--chip);padding:10px 14px;border-radius:0 8px 8px 0}
+.def b{display:block;font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.sg{border-left:3px solid var(--blue);padding-left:10px;font-size:.92rem}
+.sg b{color:var(--blue);font-weight:600}
+.trap{border-left:3px solid var(--red);padding-left:10px;font-size:.92rem}
+.trap b{color:var(--red);font-weight:600}
+.tbl{width:100%;border-collapse:collapse;font-size:.92rem}
+.tbl th,.tbl td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--chip);font-size:.8rem;color:var(--muted);font-weight:600}
+.tbl td:first-child{font-weight:600}
+.scroll{overflow-x:auto}
+.formula{font-family:var(--f-mono);font-size:.95rem;background:var(--chip);border-radius:8px;padding:10px 14px;color:var(--blue);overflow-x:auto}
+
+.toolbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--sheet);padding-block:12px;border-bottom:1px solid var(--line);display:grid;gap:10px}
+.trow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=search],select{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:0}
+input[type=search]{flex:1 1 240px}
+input[type=search]:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.chip{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:99px;padding:5px 12px;cursor:pointer;min-height:32px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.chip:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.fam{font-size:.72rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+label.tog{display:inline-flex;gap:6px;align-items:center;font-size:.88rem;cursor:pointer}
+.count{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.topic{display:grid;gap:8px;margin-top:18px}
+.topic>h3{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.topic>h3 small{font-weight:400;color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
+details.q{border:1px solid var(--line);border-radius:8px;background:var(--sheet)}
+details.q[data-known="1"]{border-left:4px solid var(--green)}
+details.q summary{cursor:pointer;list-style:none;padding:10px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:baseline}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary:focus-visible{outline:2px solid var(--blue);outline-offset:-2px;border-radius:8px}
+.qid{font-family:var(--f-mono);font-size:.78rem;color:var(--muted);white-space:nowrap}
+.qtext{font-weight:500;min-width:0;overflow-wrap:anywhere}
+.star{color:#C98A00;font-size:.85rem;margin-left:4px}
+.ltag{font-size:.72rem;color:var(--muted);background:var(--chip);border-radius:99px;padding:2px 8px;white-space:nowrap}
+.qbody{padding:10px 14px 12px;display:grid;gap:8px;border-top:1px dashed var(--line);overflow-wrap:anywhere}
+.qbody ul{margin:0;padding-left:1.15em;display:grid;gap:3px}
+.known{display:inline-flex;gap:6px;align-items:center;font-size:.85rem;color:var(--muted);cursor:pointer;justify-self:start}
+.empty{padding:24px;text-align:center;color:var(--muted)}
+
+@media (max-width:560px){
+  .cornell .row{grid-template-columns:1fr}
+  .cornell .cue{border-right:0;border-bottom:2px solid var(--red)}
+  .lessons li{grid-template-columns:64px 1fr}
+  .lessons .tag{grid-column:2;justify-self:start}
+  details.q summary{grid-template-columns:auto 1fr}
+  details.q summary .ltag{grid-column:2;justify-self:start}
+  .tbl{font-size:13px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <span class="eyebrow">Sổ tay ôn thi cuối kỳ · Kinh tế Chính sách · GV Nguyễn Thị Hải Hà</span>
+  <h1>Sổ tay Kinh tế Chính sách</h1>
+  <p class="lede">6 chương theo đúng slide: Phần 1 (Ch.1–3) là lý thuyết chung về chính sách kinh tế, Phần 2 (Ch.4–6) là ba chính sách cụ thể. Mỗi chương có phiếu Cornell để chép vở, sơ đồ, thẻ ghi nhớ và câu kiểm tra. Cuối sổ là ngân hàng câu hỏi thi có đáp án ẩn: tự trả lời trước, rồi mới mở ra xem.</p>
+  <div class="progress"><div class="bar"><i id="pbar"></i></div><span id="ptext">Đã thuộc 0 câu</span></div>
+</header>
+
+<nav class="jump" aria-label="Mục lục">
+  <a href="#cach-dung">Cách dùng sổ</a>
+  <a href="#lo-trinh">Lộ trình</a>
+  <a href="#chuong-1">Chương 1</a>
+  <a href="#chuong-2">Chương 2</a>
+  <a href="#chuong-3">Chương 3</a>
+  <a href="#chuong-4">Chương 4</a>
+  <a href="#chuong-5">Chương 5</a>
+  <a href="#chuong-6">Chương 6</a>
+  <a href="#de-nham">Bảng dễ nhầm</a>
+  <a href="#cau-hoi">Ngân hàng câu hỏi</a>
+</nav>
+
+<section class="page" id="cach-dung">
+  <header><span class="eyebrow">Trước khi bắt đầu</span><h2>Cách dùng sổ</h2></header>
+  <div class="pens">
+    <div class="pen" style="--c:var(--ink)"><b>Bút đen</b><br>Định nghĩa, ý chính. Câu "Trình bày khái niệm…" lấy từ đây.</div>
+    <div class="pen" style="--c:var(--red)"><b>Bút đỏ</b><br>Bẫy, chỗ dễ nhầm giữa các chương, câu "phân biệt A và B".</div>
+    <div class="pen" style="--c:var(--blue)"><b>Bút xanh</b><br>Ví dụ thực tiễn Việt Nam, công thức. Dùng cho câu "lấy ví dụ / liên hệ thực tiễn".</div>
+  </div>
+  <ol class="steps">
+    <li>Mỗi chương dùng 2 trang vở. Trang trái là phiếu Cornell (cột câu hỏi gợi nhớ, cột ý trả lời, 3 dòng tóm tắt). Trang phải là sơ đồ, thẻ ghi nhớ và bài Feynman.</li>
+    <li>Đọc hết một ý, <b>gấp màn hình lại</b>, rồi mới viết theo lời của bạn. Định nghĩa thì nên thuộc sát nguyên văn, còn phần giải thích thì viết lời mình.</li>
+    <li><b>Mẹo cho Phần 2:</b> Ch.4, 5, 6 cùng một khung 5 ý: <b>Khái niệm → Vai trò → Mục tiêu → Nguyên tắc → Công cụ</b>. Nhớ khung này là dựng được dàn ý cho mọi câu tự luận.</li>
+    <li>Ngân hàng câu hỏi: đọc câu, tự trả lời ra giấy, rồi mới mở đáp án. Câu nào đúng hai lần ôn liên tiếp thì đánh dấu "Đã thuộc". Chỉ chép vào vở câu có <span class="star">★</span> (dễ ra thi) và câu bạn trả lời sai.</li>
+    <li>Ôn theo lịch: sau <b>1, 3, 7 ngày</b> và đêm trước ngày thi.</li>
+  </ol>
+  <p class="muted">Ví dụ thực tiễn (bút xanh) là phần bổ sung để bạn dễ hiểu và có cái viết khi đề hỏi liên hệ, không có trong slide. Dấu "Đã thuộc" chỉ lưu trên trình duyệt này; vở của bạn mới là bản chính.</p>
+</section>
+
+<section class="page" id="lo-trinh">
+  <header><span class="eyebrow">Học theo thứ tự slide</span><h2>Lộ trình ôn</h2></header>
+  <p class="muted">Phần 1 trả lời "chính sách là gì, làm ra sao, chạy và chấm điểm thế nào". Phần 2 lấy khung đó áp vào ba chính sách cụ thể. Học Phần 1 trước: Ch.3 có công thức tính, hay ra bài tập.</p>
+  <ul class="lessons">
+    <li><span class="no">Chương 1</span><div>Chính sách kinh tế và chức năng<small>khái niệm, 7 đặc trưng, phân loại, 5 yếu tố, 4 chức năng, 6 vai trò</small></div><span class="tag">Phần 1</span></li>
+    <li><span class="no">Chương 2</span><div>Xây dựng chính sách kinh tế<small>khái niệm, 3 vai trò, 4 yêu cầu, 5 căn cứ, quy trình 5 bước, bài kinh tế xanh</small></div><span class="tag">Phần 1</span></li>
+    <li><span class="no">Chương 3</span><div>Tổ chức thực thi và đánh giá<small>yếu tố ảnh hưởng, 4 điều kiện, 3 giai đoạn, điều chỉnh, 5 tiêu chí, công thức hiệu lực / hiệu quả</small></div><span class="tag now">Hay ra bài tập</span></li>
+    <li><span class="no">Chương 4</span><div>Chính sách tài chính<small>mục tiêu, 5 nguyên tắc, công cụ thuế / chi tiêu / tín dụng nhà nước, chính sách tài khóa 3 loại</small></div><span class="tag">Phần 2</span></li>
+    <li><span class="no">Chương 5</span><div>Chính sách tiền tệ – tín dụng<small>4 vai trò, 5 mục tiêu, 3 nguyên tắc, mở rộng / thắt chặt, 6 công cụ</small></div><span class="tag">Phần 2</span></li>
+    <li><span class="no">Chương 6</span><div>Chính sách kinh tế đối ngoại<small>4 bộ phận, 4 vai trò, 3 chức năng, 4 nguyên tắc, công cụ ngoại thương và đầu tư nước ngoài</small></div><span class="tag">Phần 2</span></li>
+    <li><span class="no">Tổng ôn</span><div>Bảng dễ nhầm và ngân hàng câu hỏi<small>phân biệt các cặp khái niệm, đề tự luận mẫu, trắc nghiệm nhanh</small></div><span class="tag">Trước thi</span></li>
+  </ul>
+</section>
+
+<!-- ================= CHƯƠNG 1 ================= -->
+<section class="page" id="chuong-1">
+  <header>
+    <span class="eyebrow">Chương 1 · Phần 1 · Lý thuyết chung</span>
+    <h2>Chính sách kinh tế và chức năng của chính sách kinh tế</h2>
+    <p><b>Câu hỏi lớn:</b> Nhà nước "có chính sách" nghĩa là có những gì bên trong, và một chính sách làm được những việc gì cho nền kinh tế?</p>
+  </header>
+
+  <div class="grid2">
+    <div class="box"><span class="eyebrow">Ví dụ đời thường</span><p>Một gia đình đặt quy tắc "mỗi tháng để dành 20% thu nhập". Có <b>quan điểm</b> (phải tiết kiệm để lo cho con đi học), <b>mục tiêu</b> (đủ tiền học phí sau 3 năm), <b>giải pháp và công cụ</b> (mở sổ tiết kiệm tự động, cắt bớt ăn ngoài). Quy tắc này áp dụng lặp đi lặp lại mỗi tháng, không phải một lần.</p></div>
+    <div class="box"><span class="eyebrow">Khái niệm</span><p>Chính sách kinh tế cũng vậy, chỉ khác chủ thể là <b>Nhà nước</b>, đối tượng là <b>các chủ thể kinh tế – xã hội</b>, và vấn đề cần giải quyết là <b>vấn đề kinh tế lặp đi lặp lại</b>.</p></div>
+  </div>
+
+  <div class="def"><b>Định nghĩa cần thuộc</b>Chính sách kinh tế là tổng thể các quan điểm, các giải pháp và công cụ mà Nhà nước sử dụng để tác động lên các chủ thể kinh tế – xã hội nhằm giải quyết các vấn đề kinh tế lặp đi lặp lại, thực hiện những mục tiêu nhất định theo định hướng mục tiêu tổng thể của đất nước.</div>
+  <p class="muted">Ba từ nền: <b>quan điểm</b> là suy nghĩ, lập luận của chủ thể về một vấn đề; <b>mục tiêu</b> là kết quả cụ thể muốn đạt bằng nỗ lực của mình; <b>giải pháp</b> là cách thức, phương tiện để giải quyết vấn đề. Slide còn dẫn định nghĩa của Richard C. Remy, Từ điển Tiếng Việt, Frank Ellis và Từ điển Kinh tế học (Nguyễn Anh Ngọc); chỉ cần nhớ tên và ý chính.</p>
+  <p class="trap"><b>Bẫy:</b> viết định nghĩa mà quên cụm "<i>vấn đề lặp đi lặp lại</i>" hoặc "<i>theo định hướng mục tiêu tổng thể</i>". Hai cụm này là điểm phân biệt chính sách với một quyết định hành chính đơn lẻ.</p>
+
+  <h3>7 đặc trưng cơ bản</h3>
+  <ol class="steps">
+    <li>Là tư tưởng điển hình về các kiểu can thiệp của Nhà nước vào kinh tế thị trường.</li>
+    <li>Là hành động can thiệp nhằm giải quyết một hoặc một số vấn đề chính sách <b>chín muồi</b>.</li>
+    <li>Giải quyết mục tiêu bộ phận (dài, trung, ngắn hạn) nhưng phải hướng vào mục tiêu chung, tối cao của đất nước.</li>
+    <li>Không chỉ là kế hoạch của nhà hoạch định mà còn gồm <b>hành vi thực hiện</b> kế hoạch.</li>
+    <li>Phục vụ lợi ích của nhiều người hoặc của xã hội.</li>
+    <li>Là một quá trình do nhiều người, nhiều tổ chức tham gia.</li>
+    <li>Có phạm vi tác động rộng lớn.</li>
+  </ol>
+
+  <h3>Phân loại theo 4 tiêu chí</h3>
+  <div class="scroll"><table class="tbl">
+    <tr><th>Tiêu chí</th><th>Các loại</th></tr>
+    <tr><td>Lĩnh vực tác động</td><td>Kinh tế · Xã hội · Văn hóa · Đối ngoại · An ninh – quốc phòng</td></tr>
+    <tr><td>Phạm vi ảnh hưởng</td><td>Vĩ mô · Trung mô · Vi mô</td></tr>
+    <tr><td>Thời gian phát huy tác động</td><td>Dài hạn · Trung hạn · Ngắn hạn</td></tr>
+    <tr><td>Cấp độ chính sách</td><td>Quốc gia (Quốc hội quyết định) · Của Chính phủ · Của địa phương</td></tr>
+  </table></div>
+
+  <h3>1.2. Năm yếu tố cơ bản của chính sách kinh tế</h3>
+  <div class="scroll"><table class="tbl">
+    <tr><th>Yếu tố</th><th>Nội dung</th></tr>
+    <tr><td>1. Căn cứ xây dựng</td><td>Hệ thống cơ sở về <b>lý luận</b>, <b>chính trị – pháp lý</b> và <b>thực tiễn</b> để xác định vấn đề, chọn mục tiêu, phương án và quyết định ban hành.</td></tr>
+    <tr><td>2. Mục tiêu</td><td>3 tầng: mục tiêu <b>tối cao</b> (Điều 3 Hiến pháp 2013: dân giàu, nước mạnh, dân chủ, công bằng, văn minh) → mục tiêu <b>chung của mỗi nhóm</b> chính sách → mục tiêu <b>riêng của từng</b> chính sách.</td></tr>
+    <tr><td>3. Chủ thể và đối tượng</td><td>Chủ thể: tổ chức, cá nhân tham gia <b>quản lý</b> chính sách. Đối tượng: tổ chức, cá nhân <b>thực hiện</b> và <b>chịu tác động</b> của chính sách.</td></tr>
+    <tr><td>4. Nguyên tắc thực hiện</td><td>Những quan điểm chỉ đạo hành vi của chủ thể trong hoạch định và thực thi, xác định dựa trên các quy luật khách quan và mục tiêu chính sách.</td></tr>
+    <tr><td>5. Giải pháp và công cụ</td><td>Giải pháp: phương thức hành động để đạt mục tiêu. Công cụ: <b>kinh tế</b>; <b>hành chính – tổ chức</b>; <b>tâm lý – giáo dục</b>; <b>kỹ thuật – nghiệp vụ</b>.</td></tr>
+  </table></div>
+  <p class="muted">Ba câu hỏi kiểm tra căn cứ: <b>Lý luận</b>: có cơ sở khoa học để tin can thiệp giải quyết được vấn đề? <b>Chính trị – pháp lý</b>: có hợp định hướng phát triển, khuôn khổ pháp luật và thẩm quyền? <b>Thực tiễn</b>: vấn đề có thật không, nghiêm trọng đến đâu, ai bị tác động, Nhà nước có đủ khả năng và nguồn lực can thiệp?</p>
+
+  <h3>1.3. Bốn chức năng</h3>
+  <div class="scroll"><table class="tbl">
+    <tr><th>Chức năng</th><th>Nội dung</th><th>Ví dụ thực tiễn</th></tr>
+    <tr><td>Định hướng và tạo khuôn khổ hoạt động</td><td>Đưa chỉ dẫn chung, vạch giới hạn quyết định nào được, không được; định hướng huy động, phân bổ, sử dụng nguồn lực.</td><td>Danh mục ngành nghề kinh doanh có điều kiện; quy hoạch vùng.</td></tr>
+    <tr><td>Điều tiết</td><td>Giải quyết vấn đề bức xúc, điều tiết mất cân đối; phát huy mặt tích cực và hạn chế khiếm khuyết của kinh tế thị trường.</td><td>Thuế bảo vệ môi trường với xăng dầu; bình ổn giá.</td></tr>
+    <tr><td>Tạo tiền đề cho phát triển</td><td>Nhà nước đi tiên phong ở lĩnh vực mới, vốn lớn, rủi ro cao, làm đầu tàu kéo các thành phần khác; đầu tư giáo dục, KH-CN.</td><td>Nhà nước đầu tư cao tốc Bắc – Nam, hạ tầng số.</td></tr>
+    <tr><td>Khuyến khích phát triển</td><td>Kích thích, tạo động lực; giải quyết vấn đề này làm nảy sinh nhu cầu phát triển mới; tạo môi trường cạnh tranh công bằng.</td><td>Ưu đãi thuế cho doanh nghiệp khởi nghiệp sáng tạo.</td></tr>
+  </table></div>
+  <p class="muted"><b>6 vai trò của chính sách kinh tế:</b> định hướng hoạt động KT-XH; khuyến khích, tạo lực đẩy phát triển; kìm hãm tiêu cực và khuyết tật của thị trường; tạo lập các cân đối; kiểm soát và phân bổ nguồn lực xã hội; tạo môi trường thuận lợi cho hoạt động KT-XH.</p>
+  <p class="trap"><b>Dễ nhầm:</b> đề hỏi "<i>chức năng</i>" thì trả lời <b>4</b> ý (định hướng, điều tiết, tạo tiền đề, khuyến khích). Đề hỏi "<i>vai trò</i>" thì trả lời <b>6</b> ý. Hai danh sách giống nhau nhiều nhưng không trùng.</p>
+
+  <h3>Phiếu Cornell (chép vào trang trái)</h3>
+  <div class="cornell">
+    <div class="row head"><div class="cue">Câu hỏi gợi nhớ</div><div class="ans">Ý trả lời</div></div>
+    <div class="row"><div class="cue">Chính sách kinh tế là gì?</div><div class="ans">Quan điểm + giải pháp + công cụ của Nhà nước → tác động chủ thể KT-XH → giải quyết vấn đề lặp lại → theo mục tiêu tổng thể.</div></div>
+    <div class="row"><div class="cue">7 đặc trưng?</div><div class="ans">Can thiệp điển hình; vấn đề chín muồi; mục tiêu bộ phận hướng tới mục tiêu chung; gồm cả hành vi thực hiện; vì lợi ích nhiều người; quá trình nhiều người tham gia; phạm vi rộng.</div></div>
+    <div class="row"><div class="cue">Phân loại theo mấy tiêu chí?</div><div class="ans">4: lĩnh vực, phạm vi ảnh hưởng, thời gian, cấp độ.</div></div>
+    <div class="row"><div class="cue">5 yếu tố?</div><div class="ans">Căn cứ; mục tiêu; chủ thể – đối tượng; nguyên tắc; giải pháp – công cụ.</div></div>
+    <div class="row"><div class="cue">3 cơ sở của căn cứ?</div><div class="ans">Lý luận; chính trị – pháp lý; thực tiễn.</div></div>
+    <div class="row"><div class="cue">Mục tiêu có mấy tầng?</div><div class="ans">Tối cao (Hiến pháp) → chung của nhóm → riêng của từng chính sách.</div></div>
+    <div class="row"><div class="cue">4 nhóm công cụ?</div><div class="ans">Kinh tế; hành chính – tổ chức; tâm lý – giáo dục; kỹ thuật – nghiệp vụ.</div></div>
+    <div class="row"><div class="cue">4 chức năng?</div><div class="ans">Định hướng và tạo khuôn khổ; điều tiết; tạo tiền đề; khuyến khích phát triển.</div></div>
+  </div>
+  <div class="summary-box">Tóm tắt bằng lời của bạn (3 dòng, tự viết, không chép).</div>
+
+  <h3>Sơ đồ (chép vào trang phải)</h3>
+<pre class="code">              CHÍNH SÁCH KINH TẾ
+                     │
+   ┌────────────┬────┴───────┬──────────────┬─────────────┐
+ Căn cứ      Mục tiêu    Chủ thể /     Nguyên tắc    Giải pháp
+ (3 cơ sở)   (3 tầng)    đối tượng                   + công cụ (4 nhóm)
+ lý luận     tối cao     quản lý /                   kinh tế
+ CT–pháp lý  chung nhóm  thực hiện,                  hành chính–tổ chức
+ thực tiễn   riêng       chịu tác động               tâm lý–giáo dục
+                                                     kỹ thuật–nghiệp vụ
+                     │
+          4 CHỨC NĂNG: Định hướng · Điều tiết · Tạo tiền đề · Khuyến khích</pre>
+
+  <h3>Thẻ ghi nhớ</h3>
+  <div class="cards">
+    <div class="card"><span class="q">Mục tiêu tối cao lấy từ đâu?</span><span class="a">Điều 3 Hiến pháp 2013: dân giàu, nước mạnh, dân chủ, công bằng, văn minh.</span></div>
+    <div class="card"><span class="q">Chính sách quốc gia do ai quyết định?</span><span class="a">Quốc hội.</span></div>
+    <div class="card"><span class="q">Chủ thể khác đối tượng ở đâu?</span><span class="a">Chủ thể quản lý chính sách; đối tượng thực hiện và chịu tác động.</span></div>
+    <div class="card"><span class="q">"Vấn đề chín muồi" nghĩa là gì?</span><span class="a">Vấn đề đã đủ bức xúc, đủ điều kiện để Nhà nước phải và có thể can thiệp.</span></div>
+    <div class="card"><span class="q">Chức năng nào Nhà nước "đi tiên phong"?</span><span class="a">Tạo tiền đề cho sự phát triển.</span></div>
+  </div>
+
+  <div class="grid2">
+    <div class="box"><h3>Bài tập Feynman</h3><p>Trong 1 phút, giải thích cho người không học kinh tế: "Chính sách kinh tế khác một quyết định hành chính thường ở chỗ nào?"</p></div>
+    <div class="box"><h3>Bài tập tay (đúng bài trong slide)</h3><p>Chọn một chính sách cụ thể (ví dụ giảm thuế GTGT từ 10% xuống 8%). Viết ra: quan điểm, mục tiêu, giải pháp, chủ thể, đối tượng, và nó thể hiện chức năng nào.</p></div>
+  </div>
+
+  <div class="box">
+    <h3>Câu hỏi kiểm tra</h3>
+    <ol class="quiz">
+      <li>Vì sao nói chính sách "không chỉ là kế hoạch"? Đặc trưng nào nói điều đó?</li>
+      <li>Ưu đãi thuế cho doanh nghiệp công nghệ cao thể hiện chức năng nào? Có thể thể hiện hai chức năng cùng lúc không?</li>
+      <li>Phân loại chính sách giảm thuế GTGT theo cả 4 tiêu chí.</li>
+    </ol>
+  </div>
+  <div class="box">
+    <h3>Lịch ôn</h3>
+    <div class="sched"><span>☐ Ngày học __/__</span><span>☐ +1 ngày</span><span>☐ +3 ngày</span><span>☐ +7 ngày</span><span>☐ Đêm trước thi</span></div>
+    <p class="muted">Câu liên quan (lọc "Chương 1"): A01–A12.</p>
+  </div>
+</section>
+
+<!-- ================= CHƯƠNG 2 ================= -->
+<section class="page" id="chuong-2">
+  <header>
+    <span class="eyebrow">Chương 2 · Phần 1 · Hoạch định</span>
+    <h2>Xây dựng chính sách kinh tế</h2>
+    <p><b>Câu hỏi lớn:</b> Từ một vấn đề ngoài đời tới một văn bản pháp luật được ban hành, chính sách đi qua những bước nào, và phải đạt những yêu cầu gì?</p>
+  </header>
+
+  <div class="box">
+    <h3>Ôn Chương 1 (tự trả lời trước khi học)</h3>
+    <ol class="quiz">
+      <li>Nêu 5 yếu tố cơ bản của chính sách kinh tế.</li>
+      <li>Căn cứ xây dựng chính sách gồm 3 cơ sở nào?</li>
+    </ol>
+  </div>
+
+  <div class="grid2">
+    <div class="box"><span class="eyebrow">Ví dụ đời thường</span><p>Thiết kế một ngôi nhà: khảo sát khu đất (phân tích vấn đề) → chốt nhu cầu: mấy phòng, bao nhiêu tiền (mục tiêu) → kiến trúc sư vẽ 2–3 phương án → so sánh chi phí, công năng rồi chọn một → nộp hồ sơ và được cấp phép xây (thông qua, ban hành).</p></div>
+    <div class="box"><span class="eyebrow">Khái niệm</span><p>Bản vẽ quyết định phần lớn chất lượng ngôi nhà. Tương tự, giai đoạn xây dựng chính sách quyết định phần lớn kết quả của cả quá trình chính sách.</p></div>
+  </div>
+
+  <div class="def"><b>Định nghĩa cần thuộc</b>Xây dựng chính sách kinh tế là một quá trình bao gồm việc xác định các mục tiêu, các giải pháp và công cụ để thực hiện mục tiêu, được cơ quan nhà nước có thẩm quyền thông qua và ban hành dưới hình thức một văn bản quy phạm pháp luật.</div>
+
+  <h3>2.1.2. Ba vai trò</h3>
+  <ul class="steps">
+    <li>Là cơ sở, tiền đề để tiến hành các giai đoạn sau của quá trình chính sách.</li>
+    <li>Sản phẩm của giai đoạn hoạch định là căn cứ để đánh giá toàn bộ quá trình chính sách.</li>
+    <li>Một chính sách phù hợp, đáp ứng yêu cầu thực tiễn quyết định phần lớn kết quả tích cực trong thực tế.</li>
+  </ul>
+
+  <h3>2.1.3. Bốn yêu cầu</h3>
+  <div class="scroll"><table class="tbl">
+    <tr><th>Yêu cầu</th><th>Nội dung</th></tr>
+    <tr><td>Tính khoa học</td><td>Hoạch định trên cơ sở khoa học.</td></tr>
+    <tr><td>Tính tối ưu</td><td>Chọn phương án tốt nhất trong những điều kiện nhất định.</td></tr>
+    <tr><td>Tính ổn định và linh hoạt</td><td>Thay đổi theo biến động của môi trường, nhưng theo một định hướng thống nhất và lường trước được.</td></tr>
+    <tr><td>Tính hệ thống và hội nhập</td><td>Gắn kết với các chính sách khác, góp phần vào mục tiêu chung; đánh giá ảnh hưởng của môi trường; phù hợp điều ước Việt Nam đã ký và thông lệ quốc tế.</td></tr>
+  </table></div>
+  <p class="sg"><b>Mẹo nhớ:</b> "Khoa – Tối – Ổn/Linh – Hệ/Hội".</p>
+
+  <h3>2.1.4. Năm căn cứ xây dựng</h3>
+  <ol class="steps">
+    <li><b>Chính trị:</b> dựa trên thể chế chính trị, phục vụ mục đích chính trị của quốc gia.</li>
+    <li><b>Pháp lý:</b> căn cứ và tuân thủ hệ thống pháp luật hiện hành.</li>
+    <li><b>Kinh tế:</b> mục tiêu, giải pháp không vượt quá xa điều kiện kinh tế hiện có.</li>
+    <li><b>Xã hội:</b> cơ cấu và mức sống dân cư, thất nghiệp, công bằng xã hội, dân trí…</li>
+    <li><b>Khoa học, công nghệ và môi trường:</b> tận dụng thành tựu KH-CN, chú ý môi trường, hướng tới phát triển bền vững.</li>
+  </ol>
+  <p class="trap"><b>Dễ nhầm:</b> Ch.1 chia căn cứ thành <b>3 cơ sở</b> (lý luận, chính trị – pháp lý, thực tiễn). Ch.2 chia thành <b>5 căn cứ</b> (chính trị, pháp lý, kinh tế, xã hội, KH-CN – môi trường). Đề nhắc chương nào thì trả lời theo cách chia của chương đó; không chắc thì nêu cách chia của Ch.2 và nói thêm 1 câu về cách chia 3 cơ sở.</p>
+
+  <h3>2.2. Quy trình 5 bước</h3>
+  <ol class="steps">
+    <li><b>Phân tích (xác định, lựa chọn) vấn đề:</b> quá trình bảo đảm thông tin cho việc xác định mục tiêu, giải pháp, công cụ.</li>
+    <li><b>Xác định mục tiêu:</b> kết hợp đòi hỏi của môi trường bên ngoài, bên trong với nguồn lực, tiềm năng có thể có; <b>không phải sự áp đặt chủ quan duy ý chí</b>.</li>
+    <li><b>Xây dựng các phương án:</b> phần lớn trường hợp phải có nhiều phương án để có cái mà chọn.</li>
+    <li><b>Đánh giá, lựa chọn phương án:</b> xem xét, phân tích khả năng thực thi, tìm một (hoặc hơn một) phương án tối ưu hoặc hợp lý nhất.</li>
+    <li><b>Thông qua và quyết định:</b> dự thảo trình cơ quan có thẩm quyền xem xét, thảo luận, thông qua tại hội nghị chính thức; sau đó ra quyết định ban hành.</li>
+  </ol>
+
+  <h3>Bài tình huống trong slide: chính sách phát triển kinh tế xanh</h3>
+  <div class="box">
+    <p class="sg"><b>Dàn ý gợi ý (áp 5 bước):</b></p>
+    <ol class="steps">
+      <li><b>Phân tích vấn đề:</b> ô nhiễm, phát thải khí nhà kính, cạn kiệt tài nguyên; cam kết quốc tế về giảm phát thải; số liệu hiện trạng theo ngành.</li>
+      <li><b>Mục tiêu:</b> giảm cường độ phát thải, tăng tỷ trọng năng lượng tái tạo, tạo việc làm xanh; có lộ trình theo năm, đo được.</li>
+      <li><b>Phương án:</b> (A) thuế, phí môi trường; (B) tín dụng xanh, trái phiếu xanh; (C) quy chuẩn kỹ thuật bắt buộc; (D) kết hợp A + B + C.</li>
+      <li><b>Đánh giá, lựa chọn:</b> so chi phí – lợi ích, tính khả thi, tác động tới doanh nghiệp và người dân; chọn phương án kết hợp.</li>
+      <li><b>Thông qua:</b> trình Chính phủ / Quốc hội, lấy ý kiến, ban hành văn bản quy phạm pháp luật.</li>
+    </ol>
+  </div>
+
+  <h3>Phiếu Cornell (chép vào trang trái)</h3>
+  <div class="cornell">
+    <div class="row head"><div class="cue">Câu hỏi gợi nhớ</div><div class="ans">Ý trả lời</div></div>
+    <div class="row"><div class="cue">Xây dựng chính sách là gì?</div><div class="ans">Quá trình xác định mục tiêu, giải pháp, công cụ → cơ quan có thẩm quyền thông qua → ban hành bằng văn bản quy phạm pháp luật.</div></div>
+    <div class="row"><div class="cue">3 vai trò?</div><div class="ans">Tiền đề các giai đoạn sau; căn cứ đánh giá cả quá trình; quyết định phần lớn kết quả.</div></div>
+    <div class="row"><div class="cue">4 yêu cầu?</div><div class="ans">Khoa học; tối ưu; ổn định và linh hoạt; hệ thống và hội nhập.</div></div>
+    <div class="row"><div class="cue">5 căn cứ?</div><div class="ans">Chính trị; pháp lý; kinh tế; xã hội; KH-CN và môi trường.</div></div>
+    <div class="row"><div class="cue">5 bước?</div><div class="ans">Phân tích vấn đề → mục tiêu → các phương án → đánh giá, chọn → thông qua, quyết định.</div></div>
+    <div class="row"><div class="cue">Mục tiêu đúng phải thế nào?</div><div class="ans">Kết hợp đòi hỏi môi trường với nguồn lực; không duy ý chí.</div></div>
+    <div class="row"><div class="cue">Vì sao cần nhiều phương án?</div><div class="ans">Để so sánh và chọn được phương án tối ưu (yêu cầu tính tối ưu).</div></div>
+  </div>
+  <div class="summary-box">Tóm tắt bằng lời của bạn (3 dòng, tự viết, không chép).</div>
+
+  <h3>Sơ đồ (chép vào trang phải)</h3>
+<pre class="code"> ①Phân tích vấn đề ─► ②Xác định mục tiêu ─► ③Xây dựng các phương án
+                                                    │
+ ⑤Thông qua, quyết định ◄── ④Đánh giá, chọn phương án tối ưu
+        │
+        ▼
+ Văn bản quy phạm pháp luật ─► sang Ch.3: tổ chức thực thi
+
+ Yêu cầu bao trùm:  Khoa học · Tối ưu · Ổn định–Linh hoạt · Hệ thống–Hội nhập
+ Căn cứ đầu vào:    Chính trị · Pháp lý · Kinh tế · Xã hội · KHCN–Môi trường</pre>
+
+  <h3>Thẻ ghi nhớ</h3>
+  <div class="cards">
+    <div class="card"><span class="q">Hình thức ban hành của chính sách?</span><span class="a">Văn bản quy phạm pháp luật.</span></div>
+    <div class="card"><span class="q">Căn cứ kinh tế đòi hỏi gì?</span><span class="a">Mục tiêu, giải pháp không vượt quá xa điều kiện kinh tế hiện có.</span></div>
+    <div class="card"><span class="q">"Hội nhập" trong yêu cầu nghĩa là gì?</span><span class="a">Phù hợp điều ước quốc tế Việt Nam đã ký và thông lệ quốc tế.</span></div>
+    <div class="card"><span class="q">Bước nào có chữ "duy ý chí"?</span><span class="a">Bước 2, xác định mục tiêu: mục tiêu không được áp đặt chủ quan.</span></div>
+  </div>
+
+  <div class="grid2">
+    <div class="box"><h3>Bài tập Feynman</h3><p>Dùng ví dụ xây nhà, giải thích trong 1 phút vì sao bước "đánh giá, lựa chọn" không làm được nếu bỏ qua bước "xây dựng các phương án".</p></div>
+    <div class="box"><h3>Bài tập tay</h3><p>Tự làm lại bài kinh tế xanh với một chủ đề khác: <b>chính sách hỗ trợ nhà ở xã hội cho công nhân</b>. Viết đủ 5 bước, mỗi bước 2 dòng, rồi đối chiếu với dàn ý mẫu.</p></div>
+  </div>
+  <div class="box">
+    <h3>Câu hỏi kiểm tra</h3>
+    <ol class="quiz">
+      <li>Một chính sách đổi liên tục mỗi quý, doanh nghiệp không kịp thích nghi. Nó vi phạm yêu cầu nào?</li>
+      <li>Vì sao nói "sản phẩm của giai đoạn hoạch định là căn cứ để đánh giá toàn bộ quá trình"? Liên hệ tiêu chí <i>hiệu lực</i> ở Ch.3.</li>
+      <li>Kể 5 căn cứ và cho mỗi căn cứ một câu ví dụ trong bài kinh tế xanh.</li>
+    </ol>
+  </div>
+  <div class="box">
+    <h3>Lịch ôn</h3>
+    <div class="sched"><span>☐ Ngày học __/__</span><span>☐ +1 ngày</span><span>☐ +3 ngày</span><span>☐ +7 ngày</span><span>☐ Đêm trước thi</span></div>
+    <p class="muted">Câu liên quan (lọc "Chương 2"): B01–B09.</p>
+  </div>
+</section>
+
+<!-- ================= CHƯƠNG 3 ================= -->
+<section class="page" id="chuong-3">
+  <header>
+    <span class="eyebrow">Chương 3 · Phần 1 · Thực thi và đánh giá</span>
+    <h2>Tổ chức thực thi và đánh giá chính sách kinh tế</h2>
+    <p><b>Câu hỏi lớn:</b> Chính sách đã ban hành, làm sao đưa nó vào cuộc sống, và làm sao chấm điểm nó thành công hay thất bại bằng con số?</p>
+  </header>
+
+  <div class="box">
+    <h3>Ôn Chương 2</h3>
+    <ol class="quiz">
+      <li>Nêu quy trình 5 bước xây dựng chính sách.</li>
+      <li>Bốn yêu cầu của xây dựng chính sách là gì?</li>
+    </ol>
+  </div>
+
+  <div class="grid2">
+    <div class="box"><span class="eyebrow">Ví dụ đời thường</span><p>Có bản vẽ đẹp (chính sách) chưa đủ: phải có đội thợ giỏi, đủ vốn, chủ nhà quyết tâm, hàng xóm không phản đối (điều kiện thực thi). Xây xong thì nghiệm thu: đúng bản vẽ chưa (hiệu lực), tốn bao nhiêu so với giá trị (hiệu quả), ở được lâu không (bền vững).</p></div>
+    <div class="box"><span class="eyebrow">Khái niệm</span><p>Thực thi là <b>điều kiện đủ, điều kiện quyết định</b> để chính sách thành công. Đánh giá dùng 5 tiêu chí; hiệu lực và hiệu quả có công thức tính.</p></div>
+  </div>
+
+  <div class="def"><b>Định nghĩa cần thuộc</b>Tổ chức thực thi chính sách kinh tế là quá trình biến các chính sách thành những kết quả trên thực tế thông qua các hoạt động có tổ chức trong bộ máy nhà nước, nhằm hiện thực hoá những mục tiêu mà chính sách đã đề ra.</div>
+
+  <h3>3.1.1. Tầm quan trọng (4 ý)</h3>
+  <ol class="steps">
+    <li>Là điều kiện đủ, điều kiện quyết định để đưa chính sách vào cuộc sống, để có chính sách thành công.</li>
+    <li>Thực thi không tốt → thiếu tin tưởng, thậm chí chống đối của nhân dân với Nhà nước.</li>
+    <li>Hoạt động thực tiễn giúp điều chỉnh, bổ sung, hoàn thiện chính sách cho phù hợp thực tế.</li>
+    <li>Chỉ sau khi thực hiện trên thực tế thì việc đánh giá chính sách mới đầy đủ, có sức thuyết phục.</li>
+  </ol>
+
+  <h3>3.1.2. Yếu tố ảnh hưởng</h3>
+  <div class="scroll"><table class="tbl">
+    <tr><th>Khách quan (3)</th><th>Chủ quan (5)</th></tr>
+    <tr><td>Bản chất vấn đề cần giải quyết (độ phức tạp, đối tượng chính sách)</td><td>Bộ máy tổ chức thực thi</td></tr>
+    <tr><td>Bối cảnh thực tế (kinh tế, xã hội, chính trị, KH-CN, quốc tế)</td><td>Thể chế hành chính</td></tr>
+    <tr><td>Tiềm lực chính trị, kinh tế của các nhóm đối tượng và dân chúng</td><td>Kinh phí thực thi</td></tr>
+    <tr><td></td><td>Yếu tố giao tiếp, truyền đạt</td></tr>
+    <tr><td></td><td>Năng lực tác động lên thái độ, hành động của nhân dân</td></tr>
+  </table></div>
+
+  <h3>Bốn điều kiện để thực thi thành công</h3>
+  <ol class="steps">
+    <li><b>Có chính sách hợp lý:</b> tuân thủ quy luật khách quan; xác định đúng vấn đề, đúng đối tượng (giải quyết cái gì, cho ai); đúng mục tiêu ưu tiên; đúng giải pháp và công cụ.</li>
+    <li><b>Có nền hành chính công đủ mạnh:</b> hệ thống từ trung ương đến cơ sở đồng bộ, kịp thời; công chức đủ năng lực, phẩm chất → cải cách hành chính: cải cách thể chế; bộ máy gọn, nhẹ, thống nhất, thông suốt; xây dựng đội ngũ công chức.</li>
+    <li><b>Quyết tâm của lãnh đạo cấp cao:</b> chính sách thể hiện quan điểm chính trị, lợi ích giai cấp nên dễ gặp chống đối; lãnh đạo phải đủ bản lĩnh theo đến cùng nếu chính sách đúng và hợp lòng dân.</li>
+    <li><b>Tạo niềm tin và sự ủng hộ của đa số nhân dân:</b> tuyên truyền, hướng dẫn kịp thời; cơ chế "<b>dân biết, dân bàn, dân làm, dân kiểm tra</b>"; khuyến khích vật chất và tinh thần; phối hợp các chủ thể từ TW tới địa phương.</li>
+  </ol>
+
+  <h3>3.1.3. Quá trình thực thi: 3 giai đoạn</h3>
+  <div class="scroll"><table class="tbl">
+    <tr><th>Giai đoạn</th><th>Công việc</th></tr>
+    <tr><td>1. Chuẩn bị triển khai</td><td>Xây dựng bộ máy thực thi · lập kế hoạch triển khai · ra văn bản hướng dẫn · tổ chức tập huấn</td></tr>
+    <tr><td>2. Chỉ đạo triển khai</td><td>Truyền thông và tư vấn · triển khai chương trình, dự án · vận hành các quỹ · phối hợp hoạt động · bảo đảm hệ thống dịch vụ hỗ trợ</td></tr>
+    <tr><td>3. Kiểm tra sự thực hiện</td><td>Hệ thống thông tin phản hồi · đánh giá sự thực hiện · điều chỉnh chính sách · sáng kiến hoàn thiện, đổi mới</td></tr>
+  </table></div>
+
+  <h3>Điều chỉnh chính sách</h3>
+  <ul class="steps">
+    <li><b>Lý do:</b> môi trường thay đổi; hạn chế năng lực thông tin của nhà phân tích; sai sót trong thực thi.</li>
+    <li><b>2 nguyên tắc:</b> chỉ điều chỉnh khi thật sự cần thiết; chỉ điều chỉnh đúng mức độ.</li>
+    <li><b>5 loại:</b> điều chỉnh mục tiêu; giải pháp, công cụ; việc tổ chức thực thi; ngân sách thực thi; xoá bỏ thực thi chính sách.</li>
+  </ul>
+
+  <h3>3.2. Đánh giá chính sách</h3>
+  <div class="def"><b>Định nghĩa cần thuộc</b>Đánh giá chính sách kinh tế là quá trình phân tích và xem xét các chính sách kinh tế để xác định hiệu quả, tác động và tính hợp lý của chúng, từ đó đưa ra các đề xuất cải thiện hoặc thay đổi chính sách nhằm đạt được mục tiêu kinh tế và xã hội tốt hơn.</div>
+  <p class="muted">Quy trình 4 bước: thu thập thông tin phản hồi → đánh giá sự thực hiện → điều chỉnh chính sách → sáng kiến hoàn thiện, đổi mới.</p>
+  <div class="scroll"><table class="tbl">
+    <tr><th>Tiêu chí</th><th>Câu hỏi / cách đo</th></tr>
+    <tr><td>Tính phù hợp</td><td>Có giải quyết tận gốc vấn đề? Mục tiêu cụ thể có góp phần vào mục tiêu chung của nhóm và toàn bộ chính sách KT-XH?</td></tr>
+    <tr><td>Hiệu lực</td><td>Kết quả so với mục tiêu.</td></tr>
+    <tr><td>Hiệu quả</td><td>Kết quả (lợi ích) so với chi phí.</td></tr>
+    <tr><td>Tính công bằng</td><td>Có đối xử như nhau với các đối tượng trong điều kiện như nhau?</td></tr>
+    <tr><td>Tính bền vững</td><td>Ảnh hưởng tích cực lâu dài, cân bằng lợi ích các bên. Xét cái được (kinh tế, xã hội, chính trị), cái mất, tiềm năng chưa huy động.</td></tr>
+  </table></div>
+  <p class="sg"><b>Mẹo nhớ:</b> "Phù – Lực – Quả – Bằng – Vững".</p>
+
+  <h3>Công thức (hay ra bài tập)</h3>
+  <div class="formula">Hiệu lực = Kết quả ÷ Mục tiêu</div>
+  <div class="formula">Hiệu quả tuyệt đối (lợi ích ròng) = Σ Lợi ích − Σ Chi phí</div>
+  <div class="formula">Hiệu quả tương đối = (Σ Lợi ích − Σ Chi phí) ÷ Σ Chi phí</div>
+  <div class="box">
+    <span class="eyebrow">Ví dụ tính (số liệu tự đặt để luyện)</span>
+    <p>Chính sách đặt mục tiêu tạo 10.000 việc làm, thực tế tạo 8.000. Tổng lợi ích ước tính 150 tỷ đồng, tổng chi phí 100 tỷ đồng.</p>
+    <ul class="steps">
+      <li>Hiệu lực = 8.000 ÷ 10.000 = <b>80%</b> → chưa đạt mục tiêu.</li>
+      <li>Hiệu quả tuyệt đối = 150 − 100 = <b>50 tỷ đồng</b> → lớn hơn 0, chính sách có lợi.</li>
+      <li>Hiệu quả tương đối = 50 ÷ 100 = <b>0,5 (50%)</b> → mỗi 1 đồng chi phí tạo 0,5 đồng lợi ích ròng.</li>
+    </ul>
+  </div>
+  <p class="trap"><b>Bẫy:</b> hiệu <b>lực</b> so với <i>mục tiêu</i>, hiệu <b>quả</b> so với <i>chi phí</i>. Hiệu quả tương đối chia cho <b>chi phí</b>, không chia cho lợi ích. Một chính sách có thể hiệu lực cao (đạt 100% mục tiêu) nhưng hiệu quả thấp (tốn quá nhiều tiền).</p>
+
+  <h3>Phiếu Cornell (chép vào trang trái)</h3>
+  <div class="cornell">
+    <div class="row head"><div class="cue">Câu hỏi gợi nhớ</div><div class="ans">Ý trả lời</div></div>
+    <div class="row"><div class="cue">Thực thi là gì?</div><div class="ans">Biến chính sách thành kết quả thực tế qua hoạt động có tổ chức của bộ máy nhà nước.</div></div>
+    <div class="row"><div class="cue">Yếu tố ảnh hưởng?</div><div class="ans">Khách quan 3 (bản chất vấn đề, bối cảnh, tiềm lực đối tượng); chủ quan 5 (bộ máy, thể chế, kinh phí, giao tiếp, năng lực tác động).</div></div>
+    <div class="row"><div class="cue">4 điều kiện thành công?</div><div class="ans">Chính sách hợp lý; hành chính công mạnh; lãnh đạo quyết tâm; dân tin và ủng hộ.</div></div>
+    <div class="row"><div class="cue">3 giai đoạn thực thi?</div><div class="ans">Chuẩn bị → Chỉ đạo → Kiểm tra.</div></div>
+    <div class="row"><div class="cue">Điều chỉnh: nguyên tắc và loại?</div><div class="ans">2 nguyên tắc (thật cần, đúng mức); 5 loại (mục tiêu, giải pháp–công cụ, tổ chức, ngân sách, xoá bỏ).</div></div>
+    <div class="row"><div class="cue">5 tiêu chí đánh giá?</div><div class="ans">Phù hợp, hiệu lực, hiệu quả, công bằng, bền vững.</div></div>
+    <div class="row"><div class="cue">Công thức?</div><div class="ans">Hiệu lực = KQ/MT. Hiệu quả tuyệt đối = ΣLI − ΣCP. Tương đối = (ΣLI − ΣCP)/ΣCP.</div></div>
+  </div>
+  <div class="summary-box">Tóm tắt bằng lời của bạn (3 dòng, tự viết, không chép).</div>
+
+  <h3>Sơ đồ (chép vào trang phải)</h3>
+<pre class="code"> Chính sách đã ban hành (từ Ch.2)
+        │
+ ┌──────▼──────┐   ┌──────────────┐   ┌───────────────────┐
+ │ GĐ1 Chuẩn bị │──►│ GĐ2 Chỉ đạo   │──►│ GĐ3 Kiểm tra       │
+ │ bộ máy, KH,  │   │ truyền thông, │   │ thông tin phản hồi,│
+ │ văn bản HD,  │   │ dự án, quỹ,   │   │ đánh giá           │
+ │ tập huấn     │   │ phối hợp      │   └────────┬──────────┘
+ └─────────────┘   └──────────────┘            │
+        ▲                                       ▼
+        └──────────── ĐIỀU CHỈNH ◄── 5 tiêu chí: Phù hợp · Hiệu lực
+                     (thật cần, đúng mức)       Hiệu quả · Công bằng · Bền vững</pre>
+
+  <h3>Thẻ ghi nhớ</h3>
+  <div class="cards">
+    <div class="card"><span class="q">Cơ chế để dân ủng hộ chính sách?</span><span class="a">"Dân biết, dân bàn, dân làm, dân kiểm tra".</span></div>
+    <div class="card"><span class="q">Kinh phí thực thi là yếu tố khách quan hay chủ quan?</span><span class="a">Chủ quan.</span></div>
+    <div class="card"><span class="q">Bối cảnh quốc tế là yếu tố gì?</span><span class="a">Khách quan.</span></div>
+    <div class="card"><span class="q">Lợi ích 120, chi phí 150: hiệu quả tuyệt đối?</span><span class="a">−30: chính sách lỗ, không hiệu quả.</span></div>
+    <div class="card"><span class="q">Tiêu chí "giải quyết tận gốc vấn đề"?</span><span class="a">Tính phù hợp.</span></div>
+  </div>
+
+  <div class="grid2">
+    <div class="box"><h3>Bài tập Feynman</h3><p>Dùng ví dụ xây nhà, giải thích trong 1 phút sự khác nhau giữa hiệu lực và hiệu quả.</p></div>
+    <div class="box"><h3>Bài tập tay</h3><p>Mục tiêu: hỗ trợ 50.000 hộ; thực tế 45.000 hộ. Lợi ích 900 tỷ, chi phí 600 tỷ. Tính hiệu lực, hiệu quả tuyệt đối, hiệu quả tương đối và nhận xét. <span class="muted">(Đáp số: 90%; 300 tỷ; 0,5.)</span></p></div>
+  </div>
+  <div class="box">
+    <h3>Câu hỏi kiểm tra</h3>
+    <ol class="quiz">
+      <li>Vì sao nói chỉ sau khi thực thi thì đánh giá mới "đầy đủ, có sức thuyết phục"?</li>
+      <li>Phân biệt 3 yếu tố khách quan và 5 yếu tố chủ quan ảnh hưởng tới thực thi.</li>
+      <li>Một chính sách hiệu lực 120% nhưng hiệu quả tương đối −10%. Bạn nhận xét và đề xuất điều chỉnh loại nào?</li>
+    </ol>
+  </div>
+  <div class="box">
+    <h3>Lịch ôn</h3>
+    <div class="sched"><span>☐ Ngày học __/__</span><span>☐ +1 ngày</span><span>☐ +3 ngày</span><span>☐ +7 ngày</span><span>☐ Đêm trước thi</span></div>
+    <p class="muted">Câu liên quan (lọc "Chương 3"): C01–C14.</p>
+  </div>
+</section>
+
+<!-- ================= CHƯƠNG 4 ================= -->
+<section class="page" id="chuong-4">
+  <header>
+    <span class="eyebrow">Chương 4 · Phần 2 · Chính sách cụ thể</span>
+    <h2>Chính sách tài chính</h2>
+    <p><b>Câu hỏi lớn:</b> Nhà nước lấy tiền ở đâu, tiêu vào đâu, vay để làm gì, và dùng việc thu – chi đó để kéo nền kinh tế lên hay hãm lại ra sao?</p>
+  </header>
+
+  <div class="box">
+    <h3>Ôn Chương 3</h3>
+    <ol class="quiz">
+      <li>Viết 3 công thức hiệu lực, hiệu quả.</li>
+      <li>Nêu 3 giai đoạn tổ chức thực thi.</li>
+    </ol>
+  </div>
+
+  <div class="grid2">
+    <div class="box"><span class="eyebrow">Ví dụ đời thường</span><p>Nhà nước như chủ một gia đình lớn: <b>thu</b> (thuế, phí, lệ phí ≈ lương), <b>chi</b> (mua sắm, trợ cấp ≈ chi tiêu, cho em út), <b>vay – cho vay</b> (tín dụng nhà nước ≈ vay ngân hàng để xây nhà, không vay để ăn tiêu).</p></div>
+    <div class="box"><span class="eyebrow">Khái niệm</span><p>Chính sách tài chính dùng ba công cụ đó để <b>tạo vốn, phân phối và sử dụng vốn có hiệu quả</b>. Phần thuế + chi tiêu dùng để điều tiết tổng cầu gọi là <b>chính sách tài khóa</b>.</p></div>
+  </div>
+
+  <div class="def"><b>Định nghĩa cần thuộc</b>Chính sách tài chính quốc gia là tổng thể các mục tiêu, các giải pháp và các công cụ mà Nhà nước sử dụng để tạo vốn, phân phối và sử dụng các nguồn vốn có hiệu quả để ổn định và phát triển kinh tế xã hội.</div>
+
+  <h3>Vai trò (3 ý)</h3>
+  <ul class="steps">
+    <li>Công cụ giúp Chính phủ <b>điều tiết nền kinh tế</b> thông qua chính sách chi tiêu và thuế.</li>
+    <li>Tác động vào nền kinh tế và thị trường: <b>phân bổ hiệu quả nguồn lực</b> qua chi tiêu và thu ngân sách.</li>
+    <li>Hướng tới <b>tăng trưởng và phát triển bền vững</b>: xây nền tảng, khai thác tiềm năng.</li>
+  </ul>
+
+  <h3>Mục tiêu (4)</h3>
+  <ol class="steps">
+    <li>Động viên mọi nguồn vốn và mọi tiềm năng phát triển kinh tế – xã hội.</li>
+    <li>Nâng cao hiệu quả sử dụng các nguồn vốn và của cải vật chất trong nền kinh tế quốc dân.</li>
+    <li>Bảo đảm mức lạm phát hợp lý.</li>
+    <li>Cân bằng cán cân thanh toán.</li>
+  </ol>
+
+  <h3>Nguyên tắc (5)</h3>
+  <ol class="steps">
+    <li>Thường xuyên đổi mới, hoàn thiện cơ chế quản lý tài chính, phù hợp đổi mới cơ chế quản lý kinh tế.</li>
+    <li>Tăng nhanh khả năng và tốc độ huy động vốn: giải phóng, khai thác vốn trong nước, thu hút vốn mọi thành phần, cả trong và ngoài nước.</li>
+    <li>Thực hiện và điều chỉnh các <b>cân đối lớn</b>: thu – chi ngân sách, tích lũy – tiêu dùng, tích tụ – tập trung vốn.</li>
+    <li>Vận dụng <b>lý thuyết hệ thống</b> trong xây dựng và thực thi.</li>
+    <li>Nhà nước quản lý tài chính thống nhất bằng <b>hệ thống pháp luật</b>.</li>
+  </ol>
+
+  <h3>Ba công cụ cơ bản</h3>
+  <div class="scroll"><table class="tbl">
+    <tr><th>Công cụ</th><th>Nội dung</th><th>Ví dụ thực tiễn</th></tr>
+    <tr><td>Thuế, phí, lệ phí</td><td>Thuế là khoản <b>bắt buộc</b> thu từ cá nhân, tổ chức để bổ sung ngân sách, phục vụ chi tiêu vì lợi ích chung. Gồm thuế <b>trực thu</b> và <b>gián thu</b>.</td><td>Trực thu: thuế TNCN, TNDN. Gián thu: GTGT, tiêu thụ đặc biệt.</td></tr>
+    <tr><td>Chi tiêu của Chính phủ</td><td><b>Mua sắm hàng hoá, dịch vụ</b> (quốc phòng, giáo dục, y tế, đường xá, trường học, hạ tầng, trả lương công chức) và <b>chuyển nhượng</b> (hỗ trợ người nghèo, người khuyết tật, thương binh…).</td><td>Đầu tư công cao tốc; trợ cấp hộ nghèo.</td></tr>
+    <tr><td>Tín dụng nhà nước</td><td>Gồm cả <b>đi vay</b> và <b>cho vay</b>. Huy động vốn nhàn rỗi, điều tiết vĩ mô. Chỉ xuất hiện khi cần xử lý bội chi và mở rộng đầu tư; vay trong nước và nước ngoài; vay <b>chỉ để chi đầu tư phát triển</b>; cho vay mang tính ứng trước, tạm ứng cho nhu cầu cấp bách.</td><td>Phát hành trái phiếu Chính phủ để đầu tư hạ tầng.</td></tr>
+  </table></div>
+  <p class="trap"><b>Bẫy:</b> tiền vay của Nhà nước <b>không dùng cho chi thường xuyên</b> (lương, hành chính), chỉ cho chi đầu tư phát triển. Và "chuyển nhượng" ở đây là <b>trợ cấp</b> (chuyển giao thu nhập), không phải chuyển nhượng tài sản.</p>
+
+  <h3>Chính sách tài khóa</h3>
+  <div class="def"><b>Định nghĩa</b>Là các biện pháp can thiệp của Nhà nước đến hệ thống thuế khóa và chi tiêu của Nhà nước nhằm đạt các mục tiêu kinh tế vĩ mô như tăng trưởng, tạo việc làm, ổn định giá cả và lạm phát.</div>
+  <ul class="steps">
+    <li><b>Thuế:</b> giảm thu nhập khả dụng → giảm chi tiêu tư nhân → tác động tổng cầu và sản lượng; dài hạn còn tác động đầu tư.</li>
+    <li><b>Chi tiêu công:</b> mua hàng hoá, dịch vụ khu vực công → tác động <b>trực tiếp</b> tới tổng cầu và sản lượng.</li>
+  </ul>
+  <div class="scroll"><table class="tbl">
+    <tr><th>Loại</th><th>Điều kiện</th><th>Khi nào dùng</th></tr>
+    <tr><td>Trung lập</td><td>G = T (cân bằng ngân sách), tác động trung tính</td><td>Kinh tế ổn định</td></tr>
+    <tr><td>Mở rộng</td><td>G &gt; T: tăng chi và/hoặc giảm thuế</td><td>Suy thoái, thất nghiệp cao</td></tr>
+    <tr><td>Thu hẹp</td><td>G &lt; T: giảm chi và/hoặc tăng thuế</td><td>Lạm phát cao, kinh tế quá nóng</td></tr>
+  </table></div>
+  <p class="sg"><b>Liên hệ thực tiễn:</b> giai đoạn hậu Covid, Việt Nam giảm thuế GTGT từ 10% xuống 8% cho nhiều nhóm hàng và đẩy mạnh giải ngân đầu tư công. Đây là chính sách tài khóa <b>mở rộng</b>: giảm T và tăng G để kích cầu.</p>
+
+  <h3>Phiếu Cornell (chép vào trang trái)</h3>
+  <div class="cornell">
+    <div class="row head"><div class="cue">Câu hỏi gợi nhớ</div><div class="ans">Ý trả lời</div></div>
+    <div class="row"><div class="cue">CS tài chính là gì?</div><div class="ans">Mục tiêu + giải pháp + công cụ của Nhà nước để tạo vốn, phân phối, sử dụng vốn hiệu quả.</div></div>
+    <div class="row"><div class="cue">3 vai trò?</div><div class="ans">Điều tiết qua thuế và chi; phân bổ nguồn lực; hướng tới tăng trưởng bền vững.</div></div>
+    <div class="row"><div class="cue">4 mục tiêu?</div><div class="ans">Động viên vốn; dùng vốn hiệu quả; lạm phát hợp lý; cân bằng cán cân thanh toán.</div></div>
+    <div class="row"><div class="cue">5 nguyên tắc?</div><div class="ans">Đổi mới cơ chế; huy động vốn nhanh; điều chỉnh các cân đối lớn; lý thuyết hệ thống; quản lý bằng pháp luật.</div></div>
+    <div class="row"><div class="cue">3 công cụ?</div><div class="ans">Thuế – phí – lệ phí; chi tiêu Chính phủ; tín dụng nhà nước.</div></div>
+    <div class="row"><div class="cue">Chi tiêu Chính phủ gồm?</div><div class="ans">Mua sắm hàng hoá dịch vụ + chuyển nhượng (trợ cấp).</div></div>
+    <div class="row"><div class="cue">3 loại CS tài khóa?</div><div class="ans">Trung lập G = T; mở rộng G &gt; T; thu hẹp G &lt; T.</div></div>
+  </div>
+  <div class="summary-box">Tóm tắt bằng lời của bạn (3 dòng, tự viết, không chép).</div>
+
+  <h3>Sơ đồ (chép vào trang phải)</h3>
+<pre class="code"> CHÍNH SÁCH TÀI CHÍNH: tạo vốn → phân phối → sử dụng hiệu quả
+   │
+   ├─ THU:   Thuế (trực thu / gián thu) · Phí · Lệ phí
+   ├─ CHI:   Mua sắm HH-DV · Chuyển nhượng (trợ cấp)
+   └─ VAY:   Tín dụng nhà nước (đi vay / cho vay) → chỉ cho đầu tư phát triển
+   │
+   └─ phần Thuế + Chi = CHÍNH SÁCH TÀI KHÓA
+          G = T  trung lập
+          G > T  mở rộng  (suy thoái)    → tổng cầu ↑, sản lượng ↑
+          G < T  thu hẹp  (lạm phát)     → tổng cầu ↓, giá ↓</pre>
+
+  <h3>Thẻ ghi nhớ</h3>
+  <div class="cards">
+    <div class="card"><span class="q">Thuế TNCN là trực thu hay gián thu?</span><span class="a">Trực thu: người nộp và người chịu thuế là một.</span></div>
+    <div class="card"><span class="q">Thuế GTGT là trực thu hay gián thu?</span><span class="a">Gián thu: người mua cuối cùng chịu, doanh nghiệp nộp thay.</span></div>
+    <div class="card"><span class="q">Trả lương công chức thuộc loại chi nào?</span><span class="a">Mua sắm hàng hoá, dịch vụ (mua dịch vụ lao động).</span></div>
+    <div class="card"><span class="q">Lạm phát cao nên dùng tài khóa gì?</span><span class="a">Thu hẹp: giảm chi, tăng thuế (G &lt; T).</span></div>
+  </div>
+
+  <div class="grid2">
+    <div class="box"><h3>Bài tập Feynman</h3><p>Dùng ví dụ gia đình lớn, giải thích vì sao Nhà nước không nên đi vay để trả lương.</p></div>
+    <div class="box"><h3>Bài tập tay</h3><p>Vẽ dàn ý câu "Trình bày nội dung chính sách tài chính" theo khung 5 ý: khái niệm → vai trò → mục tiêu → nguyên tắc → công cụ. Mỗi ý tối đa 2 dòng.</p></div>
+  </div>
+  <div class="box">
+    <h3>Câu hỏi kiểm tra</h3>
+    <ol class="quiz">
+      <li>Phân biệt chính sách tài chính và chính sách tài khóa.</li>
+      <li>Vì sao chi tiêu công tác động "trực tiếp" còn thuế tác động "gián tiếp" tới tổng cầu?</li>
+      <li>Kể 2 ví dụ khoản chi chuyển nhượng.</li>
+    </ol>
+  </div>
+  <div class="box">
+    <h3>Lịch ôn</h3>
+    <div class="sched"><span>☐ Ngày học __/__</span><span>☐ +1 ngày</span><span>☐ +3 ngày</span><span>☐ +7 ngày</span><span>☐ Đêm trước thi</span></div>
+    <p class="muted">Câu liên quan (lọc "Chương 4"): D01–D12.</p>
+  </div>
+</section>
+
+<!-- ================= CHƯƠNG 5 ================= -->
+<section class="page" id="chuong-5">
+  <header>
+    <span class="eyebrow">Chương 5 · Phần 2 · Chính sách cụ thể</span>
+    <h2>Chính sách tiền tệ – tín dụng</h2>
+    <p><b>Câu hỏi lớn:</b> Ngân hàng Nhà nước không trực tiếp chi tiêu, vậy làm sao nó bơm hay hút tiền khỏi nền kinh tế để kéo tăng trưởng hoặc dập lạm phát?</p>
+  </header>
+
+  <div class="box">
+    <h3>Ôn Chương 4</h3>
+    <ol class="quiz">
+      <li>Ba công cụ của chính sách tài chính?</li>
+      <li>Chính sách tài khóa mở rộng nghĩa là gì?</li>
+    </ol>
+  </div>
+
+  <div class="grid2">
+    <div class="box"><span class="eyebrow">Ví dụ đời thường</span><p>Ngân hàng trung ương như người điều tiết <b>vòi nước</b> của cả nền kinh tế. Vặn to (mở rộng): tiền rẻ, doanh nghiệp vay nhiều, sản xuất tăng. Vặn nhỏ (thắt chặt): tiền đắt, giảm vay, giá cả hạ nhiệt. Các công cụ là những cái van khác nhau trên đường ống.</p></div>
+    <div class="box"><span class="eyebrow">Khái niệm</span><p>Chính sách tiền tệ – tín dụng bảo đảm việc <b>cung cấp tiền và tín dụng</b> cho nền kinh tế, phối hợp với chính sách tài chính (Ch.4) để thực hiện mục tiêu KT-XH.</p></div>
+  </div>
+
+  <div class="def"><b>Định nghĩa cần thuộc</b>Chính sách tiền tệ – tín dụng là tổng thể các quan điểm, tư tưởng, các giải pháp và công cụ mà Nhà nước sử dụng để đảm bảo việc cung cấp tiền và tín dụng cho nền kinh tế.</div>
+
+  <h3>Vai trò (4)</h3>
+  <ol class="steps">
+    <li>Điều tiết khối lượng tiền trong lưu thông phù hợp yêu cầu phát triển KT-XH từng thời kỳ.</li>
+    <li>Kết hợp với chính sách tài chính để thực hiện mục tiêu phát triển KT-XH.</li>
+    <li>Cải thiện cán cân thanh toán.</li>
+    <li>Điều tiết sản xuất kinh doanh, đẩy mạnh chuyển dịch cơ cấu theo hướng công nghiệp hoá – hiện đại hoá.</li>
+  </ol>
+
+  <h3>Mục tiêu (5) và nguyên tắc (3)</h3>
+  <div class="grid2">
+    <div class="box"><span class="eyebrow">5 mục tiêu</span><ul class="steps"><li>Tăng trưởng kinh tế</li><li>Kiềm chế lạm phát</li><li>Tạo công ăn việc làm</li><li>Ổn định thị trường tài chính</li><li>Điều tiết SXKD, mở rộng sản lượng tiềm năng</li></ul></div>
+    <div class="box"><span class="eyebrow">3 nguyên tắc</span><ul class="steps"><li>Thực hiện lưu thông tiền tệ thống nhất</li><li>Nhận thức và tôn trọng yêu cầu của các quy luật lưu thông tiền tệ</li><li>Xây dựng đồng bộ hệ thống tài chính trung gian</li></ul></div>
+  </div>
+
+  <h3>Hai loại chính sách tiền tệ</h3>
+  <div class="scroll"><table class="tbl">
+    <tr><th>Loại</th><th>Nội dung</th><th>Dùng khi</th></tr>
+    <tr><td>Mở rộng (nới lỏng)</td><td>Tăng lượng tiền cung ứng → tạo việc làm, mở rộng đầu tư, sản xuất kinh doanh.</td><td>Kinh tế trì trệ, thất nghiệp</td></tr>
+    <tr><td>Thắt chặt</td><td>Giảm lượng cung tiền. Cung tiền vượt cầu tiền dễ gây lạm phát, nên mục tiêu chính là giảm lạm phát.</td><td>Lạm phát cao</td></tr>
+  </table></div>
+
+  <h3>Sáu công cụ cơ bản</h3>
+  <div class="scroll"><table class="tbl">
+    <tr><th>Công cụ</th><th>Nội dung</th><th>Muốn mở rộng thì…</th></tr>
+    <tr><td>Tái cấp vốn</td><td>Hình thức cấp tín dụng <b>có bảo đảm</b> của NHNN để cung ứng vốn ngắn hạn và phương tiện thanh toán cho các ngân hàng.</td><td>Tăng tái cấp vốn, hạ lãi suất tái cấp vốn</td></tr>
+    <tr><td>Lãi suất</td><td>Công cụ <b>gián tiếp</b>: không trực tiếp tăng, giảm lượng tiền mà kích thích hay kìm hãm sản xuất. Cơ chế điều hành lãi suất là chủ trương, giải pháp của NHTW để điều tiết lãi suất thị trường từng thời kỳ.</td><td>Hạ lãi suất điều hành</td></tr>
+    <tr><td>Tỷ giá hối đoái</td><td>Tương quan sức mua giữa nội tệ và ngoại tệ; phản ánh sức mua nội tệ và cung cầu ngoại hối. Đòn bẩy điều tiết cung cầu ngoại tệ, tác động mạnh tới xuất khẩu, SXKD, cán cân thanh toán, thu hút vốn, dự trữ.</td><td>(tuỳ mục tiêu xuất khẩu, ổn định)</td></tr>
+    <tr><td>Dự trữ bắt buộc</td><td>Quy định của NHTW về tỷ lệ tiền mặt / tiền gửi các NHTM bắt buộc giữ để bảo đảm thanh khoản; gửi tại NHTW và quỹ của mình; vừa bảo đảm khả năng thanh toán, vừa kiểm soát khối lượng tín dụng.</td><td>Giảm tỷ lệ dự trữ bắt buộc</td></tr>
+    <tr><td>Nghiệp vụ thị trường mở</td><td>NHTW <b>mua bán giấy tờ có giá ngắn hạn</b> trên thị trường tiền tệ → ảnh hưởng dự trữ của NHTM → khả năng cung ứng tín dụng → khối lượng tiền.</td><td>NHTW <b>mua</b> giấy tờ có giá (bơm tiền)</td></tr>
+    <tr><td>Hạn mức tín dụng</td><td>Công cụ can thiệp <b>trực tiếp, hành chính</b>: mức dư nợ tối đa NHTW buộc NHTM chấp hành khi cấp tín dụng.</td><td>Nới hạn mức (room tín dụng)</td></tr>
+  </table></div>
+  <p class="trap"><b>Bẫy:</b> nghiệp vụ thị trường mở: NHTW <b>mua</b> vào = <b>bơm</b> tiền (mở rộng); <b>bán</b> ra = <b>hút</b> tiền (thắt chặt). Người hay nhớ ngược. Và: lãi suất là công cụ <b>gián tiếp</b>; hạn mức tín dụng là công cụ <b>trực tiếp, hành chính</b>.</p>
+  <p class="sg"><b>Liên hệ thực tiễn (câu hỏi trong slide về năm 2026):</b> để hướng tới mục tiêu tăng trưởng cao (hai con số), NHNN có thể dùng chính sách tiền tệ nới lỏng có kiểm soát: giữ mặt bằng lãi suất thấp, giao hạn mức tăng trưởng tín dụng cao hơn, ưu tiên tín dụng cho sản xuất và lĩnh vực ưu tiên; đồng thời theo dõi lạm phát và tỷ giá để không mất ổn định vĩ mô. Khi trả lời, nêu tên công cụ + chiều tác động + rủi ro đi kèm. Trước đó, năm 2023 NHNN đã giảm lãi suất điều hành nhiều lần để hỗ trợ tăng trưởng.</p>
+
+  <h3>Phiếu Cornell (chép vào trang trái)</h3>
+  <div class="cornell">
+    <div class="row head"><div class="cue">Câu hỏi gợi nhớ</div><div class="ans">Ý trả lời</div></div>
+    <div class="row"><div class="cue">CS tiền tệ – tín dụng là gì?</div><div class="ans">Quan điểm, tư tưởng, giải pháp, công cụ của Nhà nước để bảo đảm cung cấp tiền và tín dụng cho nền kinh tế.</div></div>
+    <div class="row"><div class="cue">4 vai trò?</div><div class="ans">Điều tiết lượng tiền; kết hợp CS tài chính; cải thiện cán cân thanh toán; điều tiết SXKD, chuyển dịch cơ cấu.</div></div>
+    <div class="row"><div class="cue">5 mục tiêu?</div><div class="ans">Tăng trưởng; kiềm chế lạm phát; việc làm; ổn định thị trường tài chính; mở rộng sản lượng tiềm năng.</div></div>
+    <div class="row"><div class="cue">3 nguyên tắc?</div><div class="ans">Lưu thông tiền tệ thống nhất; tôn trọng quy luật lưu thông tiền tệ; hệ thống tài chính trung gian đồng bộ.</div></div>
+    <div class="row"><div class="cue">6 công cụ?</div><div class="ans">Tái cấp vốn; lãi suất; tỷ giá; dự trữ bắt buộc; nghiệp vụ thị trường mở; hạn mức tín dụng.</div></div>
+    <div class="row"><div class="cue">Công cụ trực tiếp / gián tiếp?</div><div class="ans">Hạn mức tín dụng: trực tiếp, hành chính. Lãi suất: gián tiếp.</div></div>
+  </div>
+  <div class="summary-box">Tóm tắt bằng lời của bạn (3 dòng, tự viết, không chép).</div>
+
+  <h3>Sơ đồ (chép vào trang phải)</h3>
+<pre class="code">                 NGÂN HÀNG NHÀ NƯỚC (NHTW)
+   ┌──────────┬──────────┬──────────┬───────────┬───────────┐
+ Tái cấp vốn  Lãi suất   Dự trữ BB  Thị trường  Hạn mức     (+ Tỷ giá)
+   │          │          │          mở │        tín dụng
+   └──────────┴────┬─────┴─────────────┴──────────┘
+                   ▼
+        Dự trữ & khả năng cho vay của NHTM
+                   ▼
+          LƯỢNG TIỀN + TÍN DỤNG trong nền kinh tế
+     MỞ RỘNG: ↑tiền → đầu tư, việc làm ↑      THẮT CHẶT: ↓tiền → lạm phát ↓
+     (hạ LS, giảm DTBB, NHTW MUA GTCG)       (tăng LS, tăng DTBB, NHTW BÁN GTCG)</pre>
+
+  <h3>Thẻ ghi nhớ</h3>
+  <div class="cards">
+    <div class="card"><span class="q">Tăng tỷ lệ dự trữ bắt buộc → ?</span><span class="a">NHTM cho vay ít hơn → cung tiền giảm (thắt chặt).</span></div>
+    <div class="card"><span class="q">Tái cấp vốn có cần tài sản bảo đảm?</span><span class="a">Có: là cấp tín dụng có bảo đảm.</span></div>
+    <div class="card"><span class="q">Tỷ giá nằm ở chương nào?</span><span class="a">Cả Ch.5 (công cụ tiền tệ) và Ch.6 (bộ phận và công cụ đối ngoại).</span></div>
+    <div class="card"><span class="q">Mục tiêu chính của thắt chặt tiền tệ?</span><span class="a">Giảm lạm phát.</span></div>
+  </div>
+
+  <div class="grid2">
+    <div class="box"><h3>Bài tập Feynman</h3><p>Dùng ví dụ vòi nước, giải thích vì sao NHTW <b>mua</b> trái phiếu lại làm tiền trong nền kinh tế <b>tăng</b>.</p></div>
+    <div class="box"><h3>Bài tập tay</h3><p>Lập bảng 2 cột "Mở rộng / Thắt chặt" và ghi chiều điều chỉnh của 5 công cụ (tái cấp vốn, lãi suất, DTBB, thị trường mở, hạn mức).</p></div>
+  </div>
+  <div class="box">
+    <h3>Câu hỏi kiểm tra</h3>
+    <ol class="quiz">
+      <li>Vì sao lãi suất được gọi là công cụ gián tiếp?</li>
+      <li>Lạm phát đang tăng nhanh. Nêu 3 công cụ NHNN có thể dùng và chiều điều chỉnh.</li>
+      <li>Phân biệt chính sách tài khóa mở rộng và chính sách tiền tệ mở rộng (ai thực hiện, công cụ gì).</li>
+    </ol>
+  </div>
+  <div class="box">
+    <h3>Lịch ôn</h3>
+    <div class="sched"><span>☐ Ngày học __/__</span><span>☐ +1 ngày</span><span>☐ +3 ngày</span><span>☐ +7 ngày</span><span>☐ Đêm trước thi</span></div>
+    <p class="muted">Câu liên quan (lọc "Chương 5"): E01–E13.</p>
+  </div>
+</section>
+
+<!-- ================= CHƯƠNG 6 ================= -->
+<section class="page" id="chuong-6">
+  <header>
+    <span class="eyebrow">Chương 6 · Phần 2 · Chính sách cụ thể</span>
+    <h2>Chính sách kinh tế đối ngoại</h2>
+    <p><b>Câu hỏi lớn:</b> Nhà nước dùng những công cụ gì để vừa mở cửa đón hàng hoá, vốn, công nghệ nước ngoài, vừa bảo vệ sản xuất trong nước?</p>
+  </header>
+
+  <div class="box">
+    <h3>Ôn Chương 5</h3>
+    <ol class="quiz">
+      <li>Kể 6 công cụ chính sách tiền tệ – tín dụng.</li>
+      <li>NHTW bán giấy tờ có giá thì cung tiền tăng hay giảm?</li>
+    </ol>
+  </div>
+
+  <div class="grid2">
+    <div class="box"><span class="eyebrow">Ví dụ đời thường</span><p>Một khu chợ: chủ chợ <b>khuyến khích</b> người bán tốt vào (giảm phí mặt bằng), <b>bảo hộ</b> tiểu thương cũ (thu phí cao hàng nơi khác, giới hạn số sạp), và <b>phối hợp, điều chỉnh</b> để chợ vận hành êm. Ba việc đó chính là 3 chức năng của chính sách kinh tế đối ngoại.</p></div>
+    <div class="box"><span class="eyebrow">Khái niệm</span><p>Chính sách kinh tế đối ngoại điều chỉnh mọi hoạt động kinh tế với nước ngoài: ngoại thương, đầu tư, tỷ giá, hợp tác khoa học – công nghệ.</p></div>
+  </div>
+
+  <div class="def"><b>Định nghĩa cần thuộc</b>Chính sách kinh tế đối ngoại là hệ thống các quan điểm, mục tiêu, nguyên tắc, công cụ và biện pháp do Nhà nước hoạch định và thực hiện để điều chỉnh các hoạt động kinh tế đối ngoại của một quốc gia, một vùng lãnh thổ, một khối liên kết kinh tế trong một thời gian nhất định nhằm đạt được mục tiêu.</div>
+
+  <h3>Bốn bộ phận cấu thành (theo nội dung)</h3>
+  <div class="scroll"><table class="tbl">
+    <tr><th>Bộ phận</th><th>Khái niệm (rút gọn)</th><th>Công cụ</th></tr>
+    <tr><td>Chính sách ngoại thương</td><td>Quan điểm, nguyên tắc, biện pháp, công cụ để quản lý, điều chỉnh, định hướng hoạt động xuất nhập khẩu hàng hoá, dịch vụ.</td><td>Thuế quan, hạn ngạch…</td></tr>
+    <tr><td>Chính sách đầu tư nước ngoài</td><td>Quan điểm, quy định pháp lý, biện pháp, công cụ để quản lý, thu hút, định hướng vốn nước ngoài (cả dòng vào và dòng ra).</td><td>Tài chính (ưu đãi thuế); phi tài chính (đất, thời hạn dự án, hình thức đầu tư, lao động, sở hữu trí tuệ…)</td></tr>
+    <tr><td>Chính sách tỷ giá hối đoái</td><td>Quan điểm, mục tiêu, công cụ NHTW dùng để quản lý giá trị đồng nội tệ so với ngoại tệ.</td><td>Tỷ giá; phương pháp xác định tỷ giá; chế độ quản lý ngoại hối</td></tr>
+    <tr><td>Chính sách hợp tác quốc tế về KH-CN</td><td>Chủ trương, quy định, chiến lược, biện pháp để thúc đẩy, quản lý giao lưu, liên kết, nghiên cứu chung về KH-CN, đổi mới sáng tạo với đối tác nước ngoài.</td><td>Trao đổi kinh nghiệm, thành tựu; chương trình nghiên cứu chung; trao đổi chuyên gia, đào tạo</td></tr>
+  </table></div>
+
+  <h3>Vai trò (4)</h3>
+  <ol class="steps">
+    <li>Phân phối hợp lý nguồn lực trong nước và thu hút nguồn lực ngoài nước.</li>
+    <li>Phát triển phân công lao động quốc tế giữa doanh nghiệp trong và ngoài nước, bảo đảm đầu vào, đầu ra cho nền kinh tế.</li>
+    <li>Xây dựng ngành công nghiệp mới trình độ cao, đa dạng hình thức kinh doanh, góp phần tăng nhanh GDP, tích lũy và tiêu dùng.</li>
+    <li>Tăng cường sức mạnh quốc phòng – an ninh; phát triển quan hệ kinh tế, chính trị, ngoại giao, văn hoá, KH-CN trên cơ sở độc lập, bình đẳng, giữ vững chủ quyền, cùng có lợi.</li>
+  </ol>
+
+  <h3>3 chức năng · 4 nguyên tắc</h3>
+  <div class="grid2">
+    <div class="box"><span class="eyebrow">3 chức năng</span><ul class="steps"><li>Khuyến khích</li><li>Bảo hộ</li><li>Phối hợp và điều chỉnh</li></ul></div>
+    <div class="box"><span class="eyebrow">4 nguyên tắc</span><ul class="steps"><li>Có đi có lại</li><li>Được ưu đãi nhất (tối huệ quốc, MFN)</li><li>Hiệu quả kinh tế – xã hội</li><li>Bình đẳng dân tộc</li></ul></div>
+  </div>
+  <p class="muted"><b>Mục tiêu:</b> xây dựng ngành công nghiệp mới trình độ cao; đóng góp tăng trưởng GDP; nâng cao sức mạnh quốc phòng – an ninh, vị thế chính trị, kinh tế, ngoại giao; giữ vững độc lập, chủ quyền; mở rộng thị trường; thu hút nguồn lực bên ngoài, tăng sức cạnh tranh; thiết lập cơ chế điều chỉnh thích ứng khi tỷ giá thay đổi, tác động cán cân thanh toán.</p>
+
+  <h3>Công cụ cơ bản</h3>
+  <div class="scroll"><table class="tbl">
+    <tr><th>Công cụ</th><th>Nội dung</th></tr>
+    <tr><td>Thuế quan</td><td>Công cụ kinh tế để khuyến khích hoặc hạn chế hàng xuất, nhập, quá cảnh theo chiến lược từng thời kỳ.</td></tr>
+    <tr><td>Hạn ngạch (quota)</td><td>Hạn chế <b>số lượng</b> một loại hàng xuất, nhập khẩu thông qua <b>cấp giấy phép</b>.</td></tr>
+    <tr><td>Hàng rào phi thuế quan</td><td>Tiêu chuẩn kỹ thuật để bảo vệ người tiêu dùng và môi trường: vệ sinh thực phẩm, phòng dịch, đo lường, an toàn lao động, bao bì, môi trường, tỷ lệ nguyên liệu trong nước.</td></tr>
+    <tr><td>Tỷ giá hối đoái</td><td>Chế độ tỷ giá là phương thức Nhà nước xử lý quan hệ giữa nội tệ và ngoại tệ.</td></tr>
+    <tr><td>Quản lý ngoại hối</td><td>Quy định của Nhà nước về lưu thông ngoại hối trên thị trường nội địa.</td></tr>
+    <tr><td>Hạn chế xuất khẩu tự nguyện</td><td>Buộc nước xuất khẩu "tự nguyện" hạn chế lượng hàng xuất sang, nếu không sẽ bị trả đũa.</td></tr>
+    <tr><td>Cấm hẳn xuất / nhập khẩu</td><td>Bảo hộ <b>tuyệt đối</b> bằng biện pháp hành chính, loại hoàn toàn đối thủ trên thị trường nội địa.</td></tr>
+    <tr><td>Trợ cấp xuất khẩu</td><td>Chính phủ hỗ trợ cho hàng hoá được khuyến khích xuất khẩu.</td></tr>
+  </table></div>
+  <p class="muted"><b>Công cụ thu hút đầu tư nước ngoài.</b> Tài chính: mức thuế suất, thời gian miễn giảm, hoàn thuế, thuế chuyển lợi nhuận về nước. Phi tài chính: quyền sở hữu / sử dụng đất, thời gian dự án, hình thức đầu tư, ngành khuyến khích, hình thức và tỷ lệ góp vốn, chuyển vốn ra nước ngoài, chính sách lao động, thủ tục thẩm định, thủ tục hành chính, sở hữu trí tuệ.</p>
+  <p class="trap"><b>Dễ nhầm:</b> hạn ngạch hạn chế <b>số lượng</b> (qua giấy phép); thuế quan tác động qua <b>giá</b>. Hàng rào phi thuế quan là <b>tiêu chuẩn kỹ thuật</b>, không phải thuế. "Tối huệ quốc" là dành cho đối tác ưu đãi không kém ưu đãi dành cho nước thứ ba.</p>
+  <p class="sg"><b>Liên hệ thực tiễn:</b> Việt Nam là thành viên WTO (áp dụng nguyên tắc tối huệ quốc), tham gia các FTA thế hệ mới như CPTPP, EVFTA với lộ trình cắt giảm thuế quan; dùng ưu đãi thuế TNDN và miễn giảm tiền thuê đất để thu hút FDI vào công nghệ cao.</p>
+
+  <h3>Phiếu Cornell (chép vào trang trái)</h3>
+  <div class="cornell">
+    <div class="row head"><div class="cue">Câu hỏi gợi nhớ</div><div class="ans">Ý trả lời</div></div>
+    <div class="row"><div class="cue">CS kinh tế đối ngoại là gì?</div><div class="ans">Quan điểm, mục tiêu, nguyên tắc, công cụ, biện pháp Nhà nước dùng để điều chỉnh hoạt động kinh tế đối ngoại trong thời gian nhất định.</div></div>
+    <div class="row"><div class="cue">4 bộ phận?</div><div class="ans">Ngoại thương; đầu tư nước ngoài; tỷ giá hối đoái; hợp tác quốc tế KH-CN.</div></div>
+    <div class="row"><div class="cue">4 vai trò?</div><div class="ans">Phân phối và thu hút nguồn lực; phân công lao động quốc tế; ngành công nghiệp mới, tăng GDP; quốc phòng – an ninh, quan hệ quốc tế.</div></div>
+    <div class="row"><div class="cue">3 chức năng?</div><div class="ans">Khuyến khích; bảo hộ; phối hợp và điều chỉnh.</div></div>
+    <div class="row"><div class="cue">4 nguyên tắc?</div><div class="ans">Có đi có lại; tối huệ quốc; hiệu quả KT-XH; bình đẳng dân tộc.</div></div>
+    <div class="row"><div class="cue">Công cụ ngoại thương?</div><div class="ans">Thuế quan; hạn ngạch; hàng rào phi thuế quan; tỷ giá; quản lý ngoại hối; hạn chế XK tự nguyện; cấm XNK; trợ cấp XK.</div></div>
+    <div class="row"><div class="cue">Công cụ thu hút FDI?</div><div class="ans">Tài chính (ưu đãi thuế) và phi tài chính (đất, thời hạn, hình thức, ngành, lao động, thủ tục, SHTT).</div></div>
+  </div>
+  <div class="summary-box">Tóm tắt bằng lời của bạn (3 dòng, tự viết, không chép).</div>
+
+  <h3>Sơ đồ (chép vào trang phải)</h3>
+<pre class="code">              CHÍNH SÁCH KINH TẾ ĐỐI NGOẠI
+     3 chức năng: Khuyến khích · Bảo hộ · Phối hợp–điều chỉnh
+     4 nguyên tắc: Có đi có lại · Tối huệ quốc · Hiệu quả KTXH · Bình đẳng
+   ┌──────────────┬───────────────┬──────────────┬──────────────┐
+ Ngoại thương    Đầu tư NN       Tỷ giá hối đoái  Hợp tác KH-CN
+ thuế quan       TÀI CHÍNH:      tỷ giá           trao đổi KN,
+ hạn ngạch       thuế suất,      cách xác định    chương trình chung,
+ phi thuế quan   miễn giảm,      quản lý          trao đổi chuyên gia
+ hạn chế XK TN   hoàn thuế       ngoại hối
+ cấm XNK         PHI TÀI CHÍNH:
+ trợ cấp XK      đất, thời hạn, lao động, SHTT…</pre>
+
+  <h3>Thẻ ghi nhớ</h3>
+  <div class="cards">
+    <div class="card"><span class="q">Công cụ bảo hộ tuyệt đối?</span><span class="a">Cấm hẳn nhập khẩu hoặc xuất khẩu một số hàng hoá.</span></div>
+    <div class="card"><span class="q">Hạn ngạch thực hiện qua hình thức gì?</span><span class="a">Cấp giấy phép.</span></div>
+    <div class="card"><span class="q">Tiêu chuẩn vệ sinh thực phẩm với hàng nhập khẩu là công cụ gì?</span><span class="a">Hàng rào phi thuế quan.</span></div>
+    <div class="card"><span class="q">Chính sách đầu tư nước ngoài quản lý dòng vốn nào?</span><span class="a">Cả dòng vào và dòng ra.</span></div>
+  </div>
+
+  <div class="grid2">
+    <div class="box"><h3>Bài tập Feynman</h3><p>Dùng ví dụ khu chợ, giải thích 3 chức năng khuyến khích, bảo hộ, phối hợp – điều chỉnh, mỗi chức năng kèm một công cụ.</p></div>
+    <div class="box"><h3>Bài tập tay</h3><p>Phân loại từng công cụ ngoại thương vào cột "khuyến khích" hay "bảo hộ". Công cụ nào có thể nằm ở cả hai cột (gợi ý: tỷ giá, thuế quan)?</p></div>
+  </div>
+  <div class="box">
+    <h3>Câu hỏi kiểm tra</h3>
+    <ol class="quiz">
+      <li>Phân biệt thuế quan, hạn ngạch và hàng rào phi thuế quan.</li>
+      <li>Nêu 4 công cụ tài chính thu hút FDI.</li>
+      <li>Vì sao tỷ giá hối đoái xuất hiện ở cả Ch.5 và Ch.6?</li>
+    </ol>
+  </div>
+  <div class="box">
+    <h3>Lịch ôn</h3>
+    <div class="sched"><span>☐ Ngày học __/__</span><span>☐ +1 ngày</span><span>☐ +3 ngày</span><span>☐ +7 ngày</span><span>☐ Đêm trước thi</span></div>
+    <p class="muted">Câu liên quan (lọc "Chương 6"): F01–F13.</p>
+  </div>
+</section>
+
+<!-- ================= DỄ NHẦM ================= -->
+<section class="page" id="de-nham">
+  <header><span class="eyebrow">Tổng ôn · Bút đỏ</span><h2>Bảng dễ nhầm</h2><p class="muted">Những cặp hay bị hỏi "phân biệt" hoặc bị gài trong trắc nghiệm.</p></header>
+  <div class="scroll"><table class="tbl">
+    <tr><th>Cặp khái niệm</th><th>Phân biệt</th></tr>
+    <tr><td>Chức năng (Ch.1) và vai trò (Ch.1)</td><td>Chức năng 4: định hướng, điều tiết, tạo tiền đề, khuyến khích. Vai trò 6: định hướng, khuyến khích, kìm hãm tiêu cực, tạo cân đối, kiểm soát – phân bổ nguồn lực, tạo môi trường.</td></tr>
+    <tr><td>Căn cứ Ch.1 và Ch.2</td><td>Ch.1: 3 cơ sở (lý luận, chính trị – pháp lý, thực tiễn). Ch.2: 5 căn cứ (chính trị, pháp lý, kinh tế, xã hội, KH-CN – môi trường).</td></tr>
+    <tr><td>Chủ thể và đối tượng</td><td>Chủ thể quản lý chính sách; đối tượng thực hiện và chịu tác động.</td></tr>
+    <tr><td>Hiệu lực và hiệu quả</td><td>Hiệu lực = kết quả / mục tiêu. Hiệu quả: so lợi ích với chi phí.</td></tr>
+    <tr><td>Hiệu quả tuyệt đối và tương đối</td><td>Tuyệt đối = ΣLI − ΣCP (đơn vị tiền). Tương đối = (ΣLI − ΣCP) / ΣCP (tỷ lệ).</td></tr>
+    <tr><td>Chính sách tài chính và tài khóa</td><td>Tài chính rộng hơn: thuế + chi + tín dụng nhà nước, mục tiêu tạo và dùng vốn. Tài khóa: thuế + chi tiêu, để điều tiết tổng cầu.</td></tr>
+    <tr><td>Tài khóa mở rộng và tiền tệ mở rộng</td><td>Tài khóa: Chính phủ, qua thuế và chi (G &gt; T). Tiền tệ: NHNN, qua lãi suất, DTBB, thị trường mở… (tăng cung tiền).</td></tr>
+    <tr><td>Thuế trực thu và gián thu</td><td>Trực thu: người nộp = người chịu (TNCN, TNDN). Gián thu: cộng vào giá, người mua chịu (GTGT, TTĐB).</td></tr>
+    <tr><td>Mua sắm và chuyển nhượng</td><td>Mua sắm: Nhà nước nhận lại hàng hoá, dịch vụ. Chuyển nhượng: trợ cấp, không nhận lại gì.</td></tr>
+    <tr><td>Thị trường mở: mua và bán</td><td>NHTW mua giấy tờ có giá → bơm tiền. Bán → hút tiền.</td></tr>
+    <tr><td>Lãi suất và hạn mức tín dụng</td><td>Lãi suất: gián tiếp. Hạn mức tín dụng: trực tiếp, hành chính.</td></tr>
+    <tr><td>Thuế quan, hạn ngạch, phi thuế quan</td><td>Thuế quan: qua giá. Hạn ngạch: qua số lượng, giấy phép. Phi thuế quan: tiêu chuẩn kỹ thuật.</td></tr>
+    <tr><td>Số lượng trong danh sách</td><td>Ch.4: 4 mục tiêu, 5 nguyên tắc, 3 công cụ. Ch.5: 4 vai trò, 5 mục tiêu, 3 nguyên tắc, 6 công cụ. Ch.6: 4 bộ phận, 4 vai trò, 3 chức năng, 4 nguyên tắc.</td></tr>
+  </table></div>
+</section>
+
+<!-- ================= NGÂN HÀNG CÂU HỎI ================= -->
+<section class="page" id="cau-hoi">
+  <header>
+    <span class="eyebrow">Ngân hàng câu hỏi ôn thi</span>
+    <h2>Câu hỏi tự luận và trắc nghiệm</h2>
+    <p class="muted">Lọc theo chương, theo dạng câu (định nghĩa, liệt kê, phân biệt, liên hệ, tính toán, trắc nghiệm). Câu <span class="star">★</span> là câu dễ ra thi nhất.</p>
+  </header>
+  <div class="toolbar" role="search">
+    <div class="trow">
+      <input type="search" id="q" placeholder="Tìm câu hỏi, ví dụ: hiệu lực, dự trữ, hạn ngạch" aria-label="Tìm câu hỏi">
+      <select id="kind" aria-label="Lọc theo dạng câu"><option value="all">Mọi dạng câu</option></select>
+    </div>
+    <div class="trow" id="chips-p1"><span class="fam">Phần 1</span></div>
+    <div class="trow" id="chips-p2"><span class="fam">Phần 2</span></div>
+    <div class="trow">
+      <label class="tog"><input type="checkbox" id="onlyStar"> Chỉ câu <span class="star">★</span></label>
+      <label class="tog"><input type="checkbox" id="hideKnown"> Ẩn câu đã thuộc</label>
+      <label class="tog"><input type="checkbox" id="openAll"> Mở hết đáp án</label>
+      <span class="count" id="count"></span>
+    </div>
+  </div>
+  <div id="bank"></div>
+</section>
+</div>
+
+<script>
+{
+const TOPICS = {
+  c1:["Chương 1 · Chính sách kinh tế","p1"], c2:["Chương 2 · Xây dựng chính sách","p1"], c3:["Chương 3 · Thực thi và đánh giá","p1"],
+  c4:["Chương 4 · Tài chính","p2"], c5:["Chương 5 · Tiền tệ – tín dụng","p2"], c6:["Chương 6 · Kinh tế đối ngoại","p2"]
+};
+const KINDS = {dn:"Định nghĩa", ls:"Liệt kê, trình bày", pb:"Phân biệt", lh:"Liên hệ, tình huống", tt:"Tính toán", tn:"Trắc nghiệm nhanh"};
+const QS = [];
+function Q(id,t,star,k,q,a,sg,trap){QS.push({id,t,star,k,q,a,sg,trap});}
+
+/* ---------- Chương 1 ---------- */
+Q("A01","c1",1,"dn","Trình bày khái niệm chính sách kinh tế.",
+ ["Là tổng thể các quan điểm, các giải pháp và công cụ mà Nhà nước sử dụng để tác động lên các chủ thể kinh tế – xã hội nhằm giải quyết các vấn đề kinh tế lặp đi lặp lại, thực hiện những mục tiêu nhất định theo định hướng mục tiêu tổng thể của đất nước."],
+ "Có thể mở bài bằng 1–2 định nghĩa trong slide (Richard C. Remy: phương thức hành động giải quyết vấn đề lặp đi lặp lại; Từ điển Kinh tế học: hành động của chính phủ trong lĩnh vực kinh tế để đạt mục tiêu kinh tế).",
+ "Thiếu cụm \"vấn đề lặp đi lặp lại\" hoặc \"theo định hướng mục tiêu tổng thể\".");
+Q("A02","c1",1,"ls","Nêu 7 đặc trưng cơ bản của chính sách kinh tế.",
+ ["Tư tưởng điển hình về các kiểu can thiệp của Nhà nước vào kinh tế thị trường.","Hành động can thiệp giải quyết vấn đề chính sách chín muồi.","Giải quyết mục tiêu bộ phận (dài, trung, ngắn hạn) nhưng hướng vào mục tiêu chung, tối cao.","Gồm cả kế hoạch và hành vi thực hiện kế hoạch.","Phục vụ lợi ích nhiều người hoặc xã hội.","Là quá trình nhiều người, nhiều tổ chức tham gia.","Phạm vi tác động rộng lớn."]);
+Q("A03","c1",0,"ls","Phân loại chính sách theo những tiêu chí nào?",
+ ["Lĩnh vực tác động: kinh tế, xã hội, văn hoá, đối ngoại, an ninh – quốc phòng.","Phạm vi ảnh hưởng: vĩ mô, trung mô, vi mô.","Thời gian: dài hạn, trung hạn, ngắn hạn.","Cấp độ: quốc gia (Quốc hội quyết định), Chính phủ, địa phương."]);
+Q("A04","c1",1,"ls","Trình bày các yếu tố cơ bản của chính sách kinh tế.",
+ ["Căn cứ xây dựng (lý luận, chính trị – pháp lý, thực tiễn).","Mục tiêu (tối cao, chung của nhóm, riêng của từng chính sách).","Chủ thể và đối tượng.","Nguyên tắc thực hiện.","Giải pháp và công cụ (kinh tế; hành chính – tổ chức; tâm lý – giáo dục; kỹ thuật – nghiệp vụ)."]);
+Q("A05","c1",1,"ls","Căn cứ ban hành chính sách gồm những cơ sở nào? Mỗi cơ sở trả lời câu hỏi gì?",
+ ["Lý luận: có cơ sở khoa học để tin can thiệp giải quyết được vấn đề? (nhận diện vấn đề, nguyên nhân, dự báo tác động, chọn công cụ, đánh giá phương án).","Chính trị – pháp lý: phù hợp định hướng phát triển (đường lối, Nghị quyết Đảng, chiến lược) và khuôn khổ pháp lý, thẩm quyền (Hiến pháp, luật, nghị định, cam kết quốc tế)?","Thực tiễn: vấn đề có thật không, mức độ, ai bị tác động, Nhà nước có khả năng và nguồn lực can thiệp không?"]);
+Q("A06","c1",1,"ls","Trình bày 4 chức năng của chính sách kinh tế. Lấy ví dụ.",
+ ["Định hướng và tạo khuôn khổ hoạt động: chỉ dẫn chung, giới hạn quyết định, định hướng nguồn lực.","Điều tiết: giải quyết vấn đề bức xúc, điều tiết mất cân đối, phát huy tích cực và hạn chế khiếm khuyết của thị trường.","Tạo tiền đề cho phát triển: Nhà nước đi tiên phong lĩnh vực mới, vốn lớn, rủi ro cao; đầu tư giáo dục, KH-CN.","Khuyến khích phát triển: tạo động lực, nảy sinh nhu cầu phát triển mới, môi trường cạnh tranh công bằng."],
+ "Ví dụ lần lượt: danh mục ngành nghề kinh doanh có điều kiện; thuế bảo vệ môi trường; đầu tư cao tốc Bắc – Nam; ưu đãi thuế cho khởi nghiệp sáng tạo.");
+Q("A07","c1",0,"ls","Nêu vai trò của chính sách kinh tế.",
+ ["Định hướng hoạt động KT-XH.","Khuyến khích, hỗ trợ, tạo lực đẩy phát triển.","Kìm hãm, hạn chế tiêu cực và khuyết tật của kinh tế thị trường.","Tạo lập các cân đối trong phát triển.","Kiểm soát và phân bổ nguồn lực xã hội.","Tạo lập môi trường thuận lợi cho hoạt động KT-XH."],
+ null,"Đừng trả lời 4 chức năng khi đề hỏi vai trò.");
+Q("A08","c1",0,"pb","Phân biệt chủ thể và đối tượng của chính sách kinh tế.",
+ ["Chủ thể: tổ chức, cá nhân tham gia quản lý chính sách (hoạch định, tổ chức thực thi).","Đối tượng: tổ chức, cá nhân tổ chức thực hiện và chịu tác động của chính sách."],
+ "Ví dụ chính sách giảm thuế GTGT: chủ thể là Quốc hội, Chính phủ, Bộ Tài chính; đối tượng là doanh nghiệp, người tiêu dùng.");
+Q("A09","c1",0,"ls","Mục tiêu của chính sách kinh tế gồm mấy tầng?",
+ ["Mục tiêu tối cao: Điều 3 Hiến pháp 2013 (dân giàu, nước mạnh, dân chủ, công bằng, văn minh).","Mục tiêu chung của mỗi nhóm chính sách.","Mục tiêu riêng của từng chính sách."]);
+Q("A10","c1",1,"lh","Chọn một chính sách cụ thể của Nhà nước và chỉ ra quan điểm, mục tiêu, giải pháp.",
+ ["Ví dụ: chính sách giảm thuế GTGT từ 10% xuống 8%.","Quan điểm: cần kích cầu tiêu dùng, hỗ trợ doanh nghiệp phục hồi.","Mục tiêu: tăng tiêu dùng, thúc đẩy sản xuất, góp phần tăng trưởng.","Giải pháp và công cụ: giảm thuế suất cho nhóm hàng hoá, dịch vụ nhất định trong thời gian xác định (công cụ kinh tế)."],
+ "Đây là đúng bài tập mở đầu trong slide Ch.1.");
+Q("A11","c1",0,"tn","Công cụ \"tuyên truyền, vận động\" thuộc nhóm công cụ nào?",
+ ["Tâm lý – giáo dục."]);
+Q("A12","c1",0,"tn","Nhà nước đầu tư hạ tầng ở vùng khó khăn để kéo doanh nghiệp vào thể hiện chức năng nào?",
+ ["Tạo tiền đề cho sự phát triển (đi tiên phong, làm đầu tàu)."]);
+
+/* ---------- Chương 2 ---------- */
+Q("B01","c2",1,"dn","Xây dựng chính sách kinh tế là gì?",
+ ["Là một quá trình bao gồm việc xác định các mục tiêu, các giải pháp và công cụ để thực hiện mục tiêu, được cơ quan nhà nước có thẩm quyền thông qua và ban hành dưới hình thức một văn bản quy phạm pháp luật."]);
+Q("B02","c2",0,"ls","Vai trò của xây dựng chính sách kinh tế?",
+ ["Cơ sở, tiền đề để tiến hành các giai đoạn sau.","Sản phẩm hoạch định là căn cứ đánh giá toàn bộ quá trình chính sách.","Chính sách phù hợp thực tiễn quyết định phần lớn kết quả tích cực."]);
+Q("B03","c2",1,"ls","Trình bày các yêu cầu của xây dựng chính sách kinh tế.",
+ ["Tính khoa học: hoạch định trên cơ sở khoa học.","Tính tối ưu: chọn phương án tốt nhất trong điều kiện nhất định.","Tính ổn định và linh hoạt: thay đổi theo môi trường nhưng theo định hướng thống nhất, lường trước được.","Tính hệ thống và hội nhập: gắn kết các chính sách, góp phần mục tiêu chung, phù hợp điều ước quốc tế và thông lệ quốc tế."]);
+Q("B04","c2",1,"ls","Nêu các căn cứ để xây dựng chính sách kinh tế.",
+ ["Chính trị: thể chế, mục đích chính trị.","Pháp lý: tuân thủ pháp luật hiện hành.","Kinh tế: không vượt quá xa điều kiện kinh tế hiện có.","Xã hội: cơ cấu, mức sống, thất nghiệp, công bằng, dân trí.","Khoa học, công nghệ và môi trường: tận dụng KH-CN, phát triển bền vững."],
+ null,"Đây là cách chia 5 căn cứ của Ch.2, khác cách chia 3 cơ sở ở Ch.1.");
+Q("B05","c2",1,"ls","Trình bày quy trình xây dựng chính sách kinh tế.",
+ ["Phân tích (xác định, lựa chọn) vấn đề: bảo đảm thông tin cho xác định mục tiêu, giải pháp, công cụ.","Xác định mục tiêu: kết hợp đòi hỏi môi trường với nguồn lực, tiềm năng; không duy ý chí.","Xây dựng các phương án chính sách.","Đánh giá, lựa chọn phương án tối ưu hoặc hợp lý nhất, phân tích khả năng thực thi.","Thông qua và quyết định: trình cơ quan có thẩm quyền xem xét, thông qua, ban hành."]);
+Q("B06","c2",1,"lh","Với mục tiêu phát triển bền vững, Nhà nước quyết định phát triển kinh tế xanh. Là nhà hoạch định, hãy xác định các bước và nhiệm vụ cụ thể.",
+ ["B1 Phân tích vấn đề: ô nhiễm, phát thải, cạn kiệt tài nguyên, cam kết quốc tế, số liệu hiện trạng.","B2 Mục tiêu: giảm cường độ phát thải, tăng tỷ trọng năng lượng tái tạo, việc làm xanh, có lộ trình đo được.","B3 Phương án: thuế, phí môi trường; tín dụng xanh, trái phiếu xanh; quy chuẩn kỹ thuật bắt buộc; kết hợp.","B4 Đánh giá: so chi phí – lợi ích, khả thi, tác động tới doanh nghiệp, người dân; chọn phương án kết hợp.","B5 Thông qua: trình Chính phủ / Quốc hội, lấy ý kiến, ban hành văn bản quy phạm pháp luật."],
+ "Đây là câu tình huống có sẵn trong slide Ch.2.");
+Q("B07","c2",0,"lh","Một chính sách thay đổi liên tục mỗi quý khiến doanh nghiệp không kịp thích nghi. Vi phạm yêu cầu nào?",
+ ["Yêu cầu tính ổn định và linh hoạt: được thay đổi nhưng phải theo định hướng thống nhất và lường trước được."]);
+Q("B08","c2",0,"tn","Ở bước nào của quy trình, mục tiêu không được \"áp đặt chủ quan duy ý chí\"?",
+ ["Bước 2: xác định mục tiêu."]);
+Q("B09","c2",0,"tn","Chính sách kinh tế được ban hành dưới hình thức nào?",
+ ["Văn bản quy phạm pháp luật."]);
+
+/* ---------- Chương 3 ---------- */
+Q("C01","c3",1,"dn","Tổ chức thực thi chính sách kinh tế là gì? Tầm quan trọng?",
+ ["Là quá trình biến chính sách thành kết quả thực tế thông qua các hoạt động có tổ chức trong bộ máy nhà nước, nhằm hiện thực hoá mục tiêu chính sách.","Là điều kiện đủ, điều kiện quyết định để chính sách thành công.","Thực thi kém → mất niềm tin, thậm chí chống đối.","Giúp điều chỉnh, hoàn thiện chính sách.","Sau thực thi, đánh giá mới đầy đủ, thuyết phục."]);
+Q("C02","c3",1,"ls","Các yếu tố ảnh hưởng đến thực thi chính sách kinh tế?",
+ ["Khách quan: bản chất vấn đề (độ phức tạp, đối tượng); bối cảnh thực tế; tiềm lực chính trị, kinh tế của đối tượng và dân chúng.","Chủ quan: bộ máy thực thi; thể chế hành chính; kinh phí; giao tiếp, truyền đạt; năng lực tác động lên thái độ, hành động của dân."]);
+Q("C03","c3",1,"ls","Trình bày các điều kiện cần thiết để tổ chức thực thi chính sách thành công.",
+ ["Có chính sách hợp lý: tuân thủ quy luật khách quan; đúng vấn đề, đúng đối tượng, đúng mục tiêu ưu tiên, đúng giải pháp và công cụ.","Có nền hành chính công đủ mạnh: cải cách thể chế; bộ máy gọn, nhẹ, thống nhất, thông suốt; đội ngũ công chức đủ năng lực, phẩm chất.","Quyết tâm của lãnh đạo cấp cao.","Tạo niềm tin, sự ủng hộ của đa số nhân dân: tuyên truyền; \"dân biết, dân bàn, dân làm, dân kiểm tra\"; khuyến khích vật chất, tinh thần; phối hợp các chủ thể."]);
+Q("C04","c3",1,"ls","Trình bày quá trình tổ chức thực thi chính sách kinh tế.",
+ ["GĐ1 Chuẩn bị: bộ máy thực thi, kế hoạch triển khai, văn bản hướng dẫn, tập huấn.","GĐ2 Chỉ đạo: truyền thông, tư vấn; chương trình, dự án; vận hành quỹ; phối hợp; dịch vụ hỗ trợ.","GĐ3 Kiểm tra: thông tin phản hồi; đánh giá; điều chỉnh; sáng kiến hoàn thiện, đổi mới."]);
+Q("C05","c3",0,"ls","Điều chỉnh chính sách: lý do, nguyên tắc và các loại.",
+ ["Lý do: môi trường thay đổi; hạn chế năng lực thông tin của nhà phân tích; sai sót trong thực thi.","Nguyên tắc: chỉ khi thật sự cần thiết; chỉ đúng mức độ.","Loại: mục tiêu; giải pháp, công cụ; tổ chức thực thi; ngân sách; xoá bỏ thực thi."]);
+Q("C06","c3",1,"dn","Đánh giá chính sách kinh tế là gì? Nêu các bước.",
+ ["Là quá trình phân tích, xem xét chính sách để xác định hiệu quả, tác động và tính hợp lý, từ đó đề xuất cải thiện hoặc thay đổi nhằm đạt mục tiêu KT-XH tốt hơn.","4 bước: thu thập thông tin phản hồi → đánh giá sự thực hiện → điều chỉnh → sáng kiến hoàn thiện, đổi mới."]);
+Q("C07","c3",1,"ls","Trình bày các tiêu chí đánh giá chính sách kinh tế.",
+ ["Tính phù hợp: giải quyết tận gốc vấn đề? góp phần mục tiêu chung?","Hiệu lực = kết quả / mục tiêu.","Hiệu quả: quan hệ kết quả và chi phí (tuyệt đối, tương đối).","Tính công bằng: đối xử như nhau với đối tượng trong điều kiện như nhau.","Tính bền vững: ảnh hưởng tích cực lâu dài, cân bằng lợi ích; xét cái được, cái mất, tiềm năng chưa huy động."]);
+Q("C08","c3",1,"pb","Phân biệt hiệu lực và hiệu quả của chính sách.",
+ ["Hiệu lực so kết quả với mục tiêu: chính sách có đạt điều đã đặt ra không.","Hiệu quả so lợi ích với chi phí: đạt được thì tốn bao nhiêu.","Có thể hiệu lực cao mà hiệu quả thấp (đạt mục tiêu nhưng quá tốn kém)."]);
+Q("C09","c3",1,"tt","Mục tiêu tạo 10.000 việc làm, thực tế 8.000. Lợi ích 150 tỷ, chi phí 100 tỷ. Tính hiệu lực và hiệu quả.",
+ ["Hiệu lực = 8.000 / 10.000 = 80%.","Hiệu quả tuyệt đối = 150 − 100 = 50 tỷ đồng.","Hiệu quả tương đối = 50 / 100 = 0,5 (50%).","Nhận xét: chưa đạt mục tiêu nhưng có hiệu quả kinh tế."]);
+Q("C10","c3",1,"tt","Mục tiêu hỗ trợ 50.000 hộ, thực tế 45.000. Lợi ích 900 tỷ, chi phí 600 tỷ. Tính và nhận xét.",
+ ["Hiệu lực = 45.000 / 50.000 = 90%.","Hiệu quả tuyệt đối = 900 − 600 = 300 tỷ.","Hiệu quả tương đối = 300 / 600 = 0,5.","Nhận xét: gần đạt mục tiêu, mỗi đồng chi phí tạo 0,5 đồng lợi ích ròng."]);
+Q("C11","c3",0,"tt","Lợi ích 120 tỷ, chi phí 150 tỷ. Hiệu quả tuyệt đối và tương đối?",
+ ["Tuyệt đối = 120 − 150 = −30 tỷ.","Tương đối = −30 / 150 = −0,2 (−20%).","Chính sách không hiệu quả, cần xem xét điều chỉnh giải pháp, công cụ hoặc ngân sách."],
+ null,"Chia cho chi phí, không chia cho lợi ích.");
+Q("C12","c3",0,"tn","Kinh phí thực thi là yếu tố khách quan hay chủ quan?",
+ ["Chủ quan."]);
+Q("C13","c3",0,"tn","\"Chính sách có đối xử như nhau với các đối tượng trong điều kiện như nhau?\" là tiêu chí nào?",
+ ["Tính công bằng."]);
+Q("C14","c3",0,"lh","Vì sao nói tổ chức thực thi là \"điều kiện đủ\" còn xây dựng chính sách là tiền đề?",
+ ["Xây dựng chính sách tạo ra bản thiết kế (điều kiện cần).","Không thực thi tốt thì chính sách chỉ nằm trên giấy; thực thi mới biến mục tiêu thành kết quả (điều kiện đủ, quyết định)."]);
+
+/* ---------- Chương 4 ---------- */
+Q("D01","c4",1,"dn","Khái niệm chính sách tài chính quốc gia.",
+ ["Là tổng thể các mục tiêu, các giải pháp và các công cụ mà Nhà nước sử dụng để tạo vốn, phân phối và sử dụng các nguồn vốn có hiệu quả để ổn định và phát triển kinh tế xã hội."]);
+Q("D02","c4",0,"ls","Vai trò của chính sách tài chính?",
+ ["Công cụ giúp Chính phủ điều tiết nền kinh tế qua chi tiêu và thuế.","Tác động vào kinh tế và thị trường, phân bổ hiệu quả nguồn lực qua chi tiêu và thu ngân sách.","Hướng tới tăng trưởng và phát triển bền vững."]);
+Q("D03","c4",1,"ls","Mục tiêu của chính sách tài chính?",
+ ["Động viên mọi nguồn vốn và tiềm năng phát triển KT-XH.","Nâng cao hiệu quả sử dụng vốn và của cải vật chất.","Bảo đảm mức lạm phát hợp lý.","Cân bằng cán cân thanh toán."]);
+Q("D04","c4",1,"ls","Các nguyên tắc của chính sách tài chính?",
+ ["Thường xuyên đổi mới, hoàn thiện cơ chế quản lý tài chính.","Tăng nhanh khả năng, tốc độ huy động vốn trong và ngoài nước, mọi thành phần.","Thực hiện, điều chỉnh các cân đối lớn: thu – chi ngân sách, tích lũy – tiêu dùng, tích tụ – tập trung vốn.","Vận dụng lý thuyết hệ thống.","Quản lý tài chính thống nhất bằng pháp luật."]);
+Q("D05","c4",1,"ls","Trình bày các công cụ cơ bản của chính sách tài chính.",
+ ["Thuế (trực thu, gián thu), phí, lệ phí: khoản thu bắt buộc bổ sung ngân sách.","Chi tiêu Chính phủ: mua sắm hàng hoá dịch vụ (quốc phòng, giáo dục, y tế, hạ tầng, lương) và chuyển nhượng (hỗ trợ người nghèo, khuyết tật, thương binh).","Tín dụng nhà nước: đi vay và cho vay; xuất hiện khi bội chi, mở rộng đầu tư; vay trong và ngoài nước; chỉ cho đầu tư phát triển; cho vay ứng trước, tạm ứng cấp bách."]);
+Q("D06","c4",1,"dn","Chính sách tài khóa là gì? Hai công cụ của nó tác động thế nào?",
+ ["Là biện pháp can thiệp của Nhà nước vào thuế khóa và chi tiêu nhằm mục tiêu vĩ mô: tăng trưởng, việc làm, ổn định giá cả, lạm phát.","Thuế: giảm thu nhập → giảm chi tiêu tư nhân → tác động tổng cầu, sản lượng; dài hạn tác động đầu tư.","Chi tiêu công: mua hàng hoá, dịch vụ công → tác động trực tiếp tổng cầu, sản lượng."]);
+Q("D07","c4",1,"pb","Phân biệt 3 loại chính sách tài khóa.",
+ ["Trung lập: cân bằng ngân sách G = T, tác động trung tính.","Mở rộng: G > T, tăng chi và/hoặc giảm thuế, dùng khi suy thoái.","Thu hẹp: G < T, giảm chi và/hoặc tăng thuế, dùng khi lạm phát cao."]);
+Q("D08","c4",1,"pb","Phân biệt chính sách tài chính và chính sách tài khóa.",
+ ["Tài chính rộng hơn: gồm thuế, chi tiêu và tín dụng nhà nước; mục tiêu tạo vốn, phân phối, sử dụng vốn hiệu quả.","Tài khóa: phần thuế và chi tiêu, dùng để điều tiết tổng cầu, đạt mục tiêu vĩ mô."]);
+Q("D09","c4",0,"pb","Thuế trực thu và gián thu khác nhau thế nào? Ví dụ.",
+ ["Trực thu: người nộp đồng thời là người chịu thuế (thuế TNCN, TNDN).","Gián thu: thuế cộng vào giá, người tiêu dùng chịu, doanh nghiệp nộp thay (GTGT, tiêu thụ đặc biệt, thuế xuất nhập khẩu)."]);
+Q("D10","c4",1,"lh","Lấy ví dụ thực tiễn Việt Nam về chính sách tài khóa mở rộng.",
+ ["Giảm thuế GTGT từ 10% xuống 8% cho nhiều nhóm hàng hoá, dịch vụ (giảm T).","Đẩy mạnh giải ngân đầu tư công vào hạ tầng như cao tốc (tăng G).","Mục tiêu: kích cầu, hỗ trợ doanh nghiệp, thúc đẩy tăng trưởng."]);
+Q("D11","c4",0,"tn","Tiền Nhà nước đi vay được dùng cho khoản chi nào?",
+ ["Chỉ cho chi đầu tư phát triển (không dùng cho chi thường xuyên)."]);
+Q("D12","c4",0,"tn","Trợ cấp cho thương binh thuộc loại chi tiêu nào?",
+ ["Chuyển nhượng."]);
+
+/* ---------- Chương 5 ---------- */
+Q("E01","c5",1,"dn","Khái niệm chính sách tiền tệ – tín dụng.",
+ ["Là tổng thể các quan điểm, tư tưởng, các giải pháp và công cụ mà Nhà nước sử dụng để đảm bảo việc cung cấp tiền và tín dụng cho nền kinh tế."]);
+Q("E02","c5",1,"ls","Vai trò của chính sách tiền tệ – tín dụng.",
+ ["Điều tiết khối lượng tiền lưu thông phù hợp yêu cầu phát triển từng thời kỳ.","Kết hợp với chính sách tài chính để thực hiện mục tiêu KT-XH.","Cải thiện cán cân thanh toán.","Điều tiết SXKD, đẩy mạnh chuyển dịch cơ cấu theo hướng CNH – HĐH."]);
+Q("E03","c5",1,"ls","Mục tiêu của chính sách tiền tệ – tín dụng.",
+ ["Tăng trưởng kinh tế.","Kiềm chế lạm phát.","Tạo công ăn việc làm.","Ổn định thị trường tài chính.","Điều tiết SXKD, mở rộng sản lượng tiềm năng."]);
+Q("E04","c5",0,"ls","Nguyên tắc của chính sách tiền tệ – tín dụng.",
+ ["Thực hiện lưu thông tiền tệ thống nhất.","Nhận thức và tôn trọng yêu cầu của các quy luật lưu thông tiền tệ.","Xây dựng đồng bộ hệ thống tài chính trung gian."]);
+Q("E05","c5",1,"pb","Phân biệt chính sách tiền tệ mở rộng và thắt chặt.",
+ ["Mở rộng (nới lỏng): tăng cung tiền → tạo việc làm, mở rộng đầu tư, SXKD.","Thắt chặt: giảm cung tiền; cung tiền vượt cầu dễ gây lạm phát nên mục tiêu chính là giảm lạm phát."]);
+Q("E06","c5",1,"ls","Trình bày các công cụ cơ bản của chính sách tiền tệ – tín dụng.",
+ ["Tái cấp vốn: cấp tín dụng có bảo đảm của NHNN, cung ứng vốn ngắn hạn, phương tiện thanh toán cho ngân hàng.","Lãi suất: công cụ gián tiếp, kích thích hoặc kìm hãm sản xuất.","Tỷ giá hối đoái: tương quan sức mua nội tệ – ngoại tệ, đòn bẩy điều tiết cung cầu ngoại tệ, xuất khẩu.","Dự trữ bắt buộc: tỷ lệ NHTM phải giữ, bảo đảm thanh khoản, kiểm soát tín dụng.","Nghiệp vụ thị trường mở: NHTW mua bán giấy tờ có giá ngắn hạn, tác động dự trữ NHTM, lượng tiền.","Hạn mức tín dụng: dư nợ tối đa, công cụ trực tiếp, hành chính."]);
+Q("E07","c5",1,"pb","Công cụ nào trực tiếp, công cụ nào gián tiếp? Vì sao lãi suất là gián tiếp?",
+ ["Hạn mức tín dụng: trực tiếp, mang tính hành chính, khống chế mức tăng tín dụng.","Lãi suất: gián tiếp, vì thay đổi lãi suất không trực tiếp tăng hay giảm lượng tiền lưu thông mà thông qua kích thích hay kìm hãm vay, sản xuất."]);
+Q("E08","c5",1,"lh","Lạm phát tăng cao. NHNN nên dùng công cụ nào, theo chiều nào?",
+ ["Tăng lãi suất điều hành.","Tăng tỷ lệ dự trữ bắt buộc.","Bán giấy tờ có giá trên thị trường mở (hút tiền).","Siết hạn mức tín dụng, giảm tái cấp vốn."],
+ null,"Nhớ đúng chiều: bán giấy tờ có giá là hút tiền.");
+Q("E09","c5",1,"lh","Liên hệ việc sử dụng công cụ chính sách tiền tệ năm 2026 để đạt mục tiêu tăng trưởng hai con số.",
+ ["Nới lỏng có kiểm soát: giữ mặt bằng lãi suất thấp, có thể hạ lãi suất điều hành hoặc tái cấp vốn.","Giao hạn mức tăng trưởng tín dụng cao hơn, ưu tiên sản xuất và lĩnh vực ưu tiên.","Điều hành tỷ giá linh hoạt, hỗ trợ xuất khẩu.","Phối hợp với chính sách tài khóa (đầu tư công).","Rủi ro: lạm phát, áp lực tỷ giá, nợ xấu → cần theo dõi và sẵn sàng điều chỉnh."],
+ "Câu hỏi này có sẵn trong slide Ch.5. Trả lời theo mẫu: tên công cụ + chiều tác động + rủi ro.");
+Q("E10","c5",0,"tn","NHTW mua giấy tờ có giá trên thị trường mở thì cung tiền thay đổi thế nào?",
+ ["Tăng (bơm tiền vào nền kinh tế)."]);
+Q("E11","c5",0,"tn","Giảm tỷ lệ dự trữ bắt buộc là chính sách mở rộng hay thắt chặt?",
+ ["Mở rộng: NHTM có thêm vốn để cho vay."]);
+Q("E12","c5",0,"pb","Phân biệt chính sách tài khóa mở rộng và chính sách tiền tệ mở rộng.",
+ ["Tài khóa mở rộng: Chính phủ (Bộ Tài chính) thực hiện qua tăng chi, giảm thuế.","Tiền tệ mở rộng: NHNN thực hiện qua hạ lãi suất, giảm DTBB, mua giấy tờ có giá, nới hạn mức tín dụng.","Cả hai cùng kích thích tổng cầu, cần phối hợp."]);
+Q("E13","c5",0,"dn","Tái cấp vốn là gì?",
+ ["Là hình thức cấp tín dụng có bảo đảm của ngân hàng nhà nước nhằm cung ứng vốn ngắn hạn và phương tiện thanh toán cho các ngân hàng."]);
+
+/* ---------- Chương 6 ---------- */
+Q("F01","c6",1,"dn","Khái niệm chính sách kinh tế đối ngoại.",
+ ["Là hệ thống các quan điểm, mục tiêu, nguyên tắc, công cụ và biện pháp do Nhà nước hoạch định và thực hiện để điều chỉnh các hoạt động kinh tế đối ngoại của một quốc gia, vùng lãnh thổ, khối liên kết kinh tế trong một thời gian nhất định nhằm đạt mục tiêu."]);
+Q("F02","c6",1,"ls","Các bộ phận cấu thành chính sách kinh tế đối ngoại.",
+ ["Chính sách ngoại thương (thuế quan, hạn ngạch).","Chính sách đầu tư nước ngoài (công cụ tài chính và phi tài chính; quản lý cả dòng vốn vào và ra).","Chính sách tỷ giá hối đoái (tỷ giá, phương pháp xác định, quản lý ngoại hối).","Chính sách hợp tác quốc tế về KH-CN (trao đổi kinh nghiệm, chương trình chung, trao đổi chuyên gia, đào tạo)."]);
+Q("F03","c6",1,"ls","Vai trò của chính sách kinh tế đối ngoại.",
+ ["Phân phối hợp lý nguồn lực trong nước, thu hút nguồn lực ngoài nước.","Phát triển phân công lao động quốc tế, bảo đảm đầu vào, đầu ra.","Xây dựng ngành công nghiệp mới trình độ cao, tăng GDP, tích lũy và tiêu dùng.","Tăng cường quốc phòng – an ninh, quan hệ quốc tế trên cơ sở độc lập, bình đẳng, cùng có lợi."]);
+Q("F04","c6",1,"ls","Chức năng và nguyên tắc của chính sách kinh tế đối ngoại.",
+ ["3 chức năng: khuyến khích; bảo hộ; phối hợp và điều chỉnh.","4 nguyên tắc: có đi có lại; tối huệ quốc (được ưu đãi nhất); hiệu quả KT-XH; bình đẳng dân tộc."]);
+Q("F05","c6",0,"ls","Mục tiêu của chính sách kinh tế đối ngoại.",
+ ["Xây dựng ngành công nghiệp mới trình độ cao.","Đóng góp tăng trưởng GDP.","Nâng sức mạnh quốc phòng – an ninh, vị thế chính trị, kinh tế, ngoại giao.","Giữ vững độc lập, chủ quyền.","Mở rộng thị trường.","Thu hút nguồn lực bên ngoài, tăng sức cạnh tranh.","Cơ chế điều chỉnh thích ứng khi tỷ giá thay đổi, tác động cán cân thanh toán."]);
+Q("F06","c6",1,"ls","Trình bày các công cụ cơ bản của chính sách kinh tế đối ngoại (ngoại thương).",
+ ["Thuế quan: khuyến khích hoặc hạn chế hàng xuất, nhập, quá cảnh.","Hạn ngạch: hạn chế số lượng qua cấp giấy phép.","Hàng rào phi thuế quan: tiêu chuẩn kỹ thuật bảo vệ người tiêu dùng, môi trường.","Tỷ giá hối đoái và quản lý ngoại hối.","Hạn chế xuất khẩu tự nguyện; cấm hẳn xuất / nhập khẩu; trợ cấp xuất khẩu."]);
+Q("F07","c6",1,"pb","Phân biệt thuế quan, hạn ngạch và hàng rào phi thuế quan.",
+ ["Thuế quan: tác động qua giá hàng xuất nhập khẩu.","Hạn ngạch: giới hạn số lượng, thực hiện bằng giấy phép.","Hàng rào phi thuế quan: tiêu chuẩn kỹ thuật (vệ sinh thực phẩm, đo lường, bao bì, môi trường, tỷ lệ nguyên liệu trong nước)."]);
+Q("F08","c6",1,"ls","Công cụ của chính sách đầu tư nước ngoài.",
+ ["Tài chính: mức thuế suất; thời gian miễn giảm thuế; hoàn thuế; thuế chuyển lợi nhuận về nước.","Phi tài chính: quyền sở hữu / sử dụng đất; thời gian dự án; hình thức đầu tư; ngành khuyến khích; hình thức, tỷ lệ góp vốn; chuyển vốn ra nước ngoài; lao động; thủ tục thẩm định, hành chính; sở hữu trí tuệ."]);
+Q("F09","c6",0,"lh","Liên hệ thực tiễn Việt Nam về chính sách kinh tế đối ngoại.",
+ ["Thành viên WTO, áp dụng nguyên tắc tối huệ quốc.","Tham gia các FTA như CPTPP, EVFTA với lộ trình cắt giảm thuế quan.","Ưu đãi thuế TNDN, miễn giảm tiền thuê đất để thu hút FDI vào công nghệ cao.","Dùng hàng rào kỹ thuật (tiêu chuẩn vệ sinh an toàn thực phẩm) với hàng nhập khẩu."]);
+Q("F10","c6",0,"tn","Công cụ bảo hộ mậu dịch tuyệt đối là gì?",
+ ["Cấm hẳn nhập khẩu hoặc xuất khẩu một số loại hàng hoá."]);
+Q("F11","c6",0,"tn","Hạn ngạch được thực hiện thông qua hình thức nào?",
+ ["Cấp giấy phép."]);
+Q("F12","c6",0,"tn","Tiêu chuẩn vệ sinh thực phẩm áp với hàng nhập khẩu là công cụ gì?",
+ ["Hàng rào phi thuế quan."]);
+Q("F13","c6",0,"pb","Vì sao tỷ giá hối đoái xuất hiện ở cả Ch.5 và Ch.6?",
+ ["Ch.5: là công cụ chính sách tiền tệ, tác động giá trị nội tệ, xuất khẩu, cán cân thanh toán.","Ch.6: là một bộ phận (chính sách tỷ giá) và một công cụ của chính sách kinh tế đối ngoại.","Cùng một công cụ phục vụ hai mục tiêu: ổn định tiền tệ và điều chỉnh quan hệ kinh tế với nước ngoài."]);
+
+/* ---------- UI ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+let known = new Set();
+try { known = new Set(JSON.parse(localStorage.getItem("ktcs-known") || "[]")); } catch (e) {}
+const saveKnown = () => { try { localStorage.setItem("ktcs-known", JSON.stringify([...known])); } catch (e) {} };
+const state = { topics: new Set(), q: "", kind: "all", star: false, hideKnown: false, openAll: false };
+
+const kindSel = $("#kind");
+Object.entries(KINDS).forEach(([k, v]) => { const o = document.createElement("option"); o.value = k; o.textContent = v; kindSel.appendChild(o); });
+
+for (const [key, [label, fam]] of Object.entries(TOPICS)) {
+  const b = document.createElement("button");
+  b.className = "chip"; b.type = "button"; b.textContent = label.split(" · ")[0]; b.title = label;
+  b.setAttribute("aria-pressed", "false");
+  b.addEventListener("click", () => {
+    state.topics.has(key) ? state.topics.delete(key) : state.topics.add(key);
+    b.setAttribute("aria-pressed", state.topics.has(key)); render();
+  });
+  $(fam === "p1" ? "#chips-p1" : "#chips-p2").appendChild(b);
+}
+
+function matches(x) {
+  if (state.topics.size && !state.topics.has(x.t)) return false;
+  if (state.kind !== "all" && x.k !== state.kind) return false;
+  if (state.star && !x.star) return false;
+  if (state.hideKnown && known.has(x.id)) return false;
+  if (state.q) {
+    const hay = (x.id + " " + x.q + " " + x.a.join(" ") + " " + (x.sg || "") + " " + (x.trap || "")).toLowerCase();
+    if (!hay.includes(state.q)) return false;
+  }
+  return true;
+}
+function updateProgress() {
+  const n = QS.filter(x => known.has(x.id)).length, total = QS.length;
+  $("#pbar").style.width = (n / total * 100) + "%";
+  $("#ptext").textContent = "Đã thuộc " + n + "/" + total + " câu";
+}
+function render() {
+  const bank = $("#bank"); bank.innerHTML = "";
+  const shown = QS.filter(matches);
+  $("#count").textContent = shown.length + " câu";
+  if (!shown.length) { bank.innerHTML = '<p class="empty">Không có câu nào khớp bộ lọc. Hãy bỏ bớt điều kiện lọc.</p>'; updateProgress(); return; }
+  for (const key of Object.keys(TOPICS)) {
+    const items = shown.filter(x => x.t === key);
+    if (!items.length) continue;
+    const all = QS.filter(x => x.t === key);
+    const sec = document.createElement("div"); sec.className = "topic";
+    sec.innerHTML = '<h3>' + esc(TOPICS[key][0]) + '<small>' + all.filter(x => known.has(x.id)).length + '/' + all.length + ' đã thuộc</small></h3>';
+    for (const x of items) {
+      const d = document.createElement("details"); d.className = "q"; d.dataset.known = known.has(x.id) ? "1" : "0";
+      if (state.openAll) d.open = true;
+      d.innerHTML =
+        '<summary><span class="qid">' + x.id + '</span><span class="qtext">' + esc(x.q) + (x.star ? '<span class="star" title="Dễ ra thi">★</span>' : '') + '</span><span class="ltag">' + KINDS[x.k] + '</span></summary>' +
+        '<div class="qbody"><ul>' + x.a.map(s => '<li>' + esc(s) + '</li>').join("") + '</ul>' +
+        (x.sg ? '<p class="sg"><b>Gợi ý:</b> ' + esc(x.sg) + '</p>' : '') +
+        (x.trap ? '<p class="trap"><b>Bẫy:</b> ' + esc(x.trap) + '</p>' : '') +
+        '<label class="known"><input type="checkbox"' + (known.has(x.id) ? ' checked' : '') + '> Đã thuộc</label></div>';
+      d.querySelector("input").addEventListener("change", e => {
+        e.target.checked ? known.add(x.id) : known.delete(x.id);
+        d.dataset.known = e.target.checked ? "1" : "0"; saveKnown(); updateProgress();
+        sec.querySelector("h3 small").textContent = all.filter(y => known.has(y.id)).length + "/" + all.length + " đã thuộc";
+      });
+      sec.appendChild(d);
+    }
+    bank.appendChild(sec);
+  }
+  updateProgress();
+}
+$("#q").addEventListener("input", e => { state.q = e.target.value.trim().toLowerCase(); render(); });
+kindSel.addEventListener("change", e => { state.kind = e.target.value; render(); });
+$("#onlyStar").addEventListener("change", e => { state.star = e.target.checked; render(); });
+$("#hideKnown").addEventListener("change", e => { state.hideKnown = e.target.checked; render(); });
+$("#openAll").addEventListener("change", e => { state.openAll = e.target.checked; render(); });
+render();
+}
+</script>
+</body>
+</html>
